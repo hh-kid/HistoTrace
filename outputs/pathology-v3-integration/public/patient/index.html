@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>患者工作台 · 病理资料接力</title>
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="../workbench.css">
+  <link rel="stylesheet" href="./upload.css">
+  <link rel="stylesheet" href="./patient.css">
+  <link rel="stylesheet" href="../document-analysis.css">
+  <link rel="stylesheet" href="../design-system.css">
+  <script defer src="../evidence.js"></script>
+  <script defer src="../document-analysis.js"></script>
+  <script defer src="../session.js"></script>
+  <script defer src="./upload.js"></script>
+  <script defer src="./patient.js"></script>
+</head>
+<body>
+  <header class="header">
+    <span class="brand"><span class="portal-mark" aria-hidden="true"></span>病理资料接力<span class="brand-section">患者门户</span></span>
+    <div class="identity">
+      <a class="button text" id="back-login" href="../index.html">统一登录</a>
+      <small id="identity" hidden></small>
+      <button class="button" id="logout" type="button" hidden>退出登录</button>
+    </div>
+  </header>
+
+  <main class="patient-page">
+    <section class="login-card" id="login-screen">
+      <div class="login-lead">
+        <span class="login-product-kicker"><i aria-hidden="true"></i>患者资料协同入口</span>
+        <h1>让病理资料<br>从归档到复核更清楚</h1>
+        <p>按病例整理报告、切片和检查资料，查看来源、版本与医生复核进度。</p>
+        <ol class="login-flow" aria-label="资料接力流程">
+          <li><b>01</b><span>归档资料</span></li><li><b>02</b><span>核对来源</span></li><li><b>03</b><span>医生复核</span></li>
+        </ol>
+        <figure class="login-slide"><img src="../slide.webp" alt="NCI GDC 公开病理切片缩略图"><figcaption>数字病理资料预览</figcaption></figure>
+      </div>
+      <div class="login-form">
+        <span class="login-form-eyebrow">PATIENT PORTAL</span><h2>欢迎回来</h2><p>使用已注册的患者账号继续管理病例资料。</p>
+        <form id="login-form">
+          <label>邮箱<input name="email" type="email" autocomplete="username" required></label>
+          <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
+          <p id="login-error" class="error" role="alert" hidden></p>
+          <button class="button primary" type="submit">登录并查看病例</button>
+        </form>
+      </div>
+    </section>
+
+    <div id="workbench" class="patient-shell" hidden>
+      <nav class="patient-nav" aria-label="患者工作台导航">
+        <button type="button" data-page="home" aria-current="page"><span class="nav-icon nav-home" aria-hidden="true"></span>概览</button>
+        <button type="button" data-page="cases"><span class="nav-icon nav-cases" aria-hidden="true"></span>我的病例</button>
+        <button type="button" data-page="pending"><span class="nav-icon nav-pending" aria-hidden="true"></span>待办补件 <b id="nav-pending" hidden></b></button>
+      </nav>
+      <div class="patient-content">
+        <p id="page-error" class="error page-error" role="alert" hidden></p>
+        <section id="dashboard">
+          <div class="dashboard-title" id="dashboard-title">
+            <div><h1 tabindex="-1">患者工作台</h1><p id="dashboard-caption" class="muted"></p></div>
+            <button class="button primary" id="new-case" type="button">＋ 新建病例</button>
+          </div>
+          <section class="workflow-overview" id="case-pulse" aria-labelledby="case-pulse-title">
+            <header>
+              <div><span>CASE FLOW</span><h2 id="case-pulse-title">病例处理总览</h2></div>
+              <small id="case-total" aria-live="polite"></small>
+            </header>
+            <div class="workflow-metrics" id="workflow-metrics" aria-label="按复核状态查看病例"></div>
+          </section>
+          <div class="dashboard-grid" id="dashboard-grid">
+            <section id="summary" class="current-case surface" aria-label="继续处理病例" hidden></section>
+            <section class="surface records" id="case-list-panel" aria-labelledby="case-list-title">
+              <header class="panel-head"><h2 id="case-list-title">我的病例</h2><button class="button text" type="button" data-page="cases">查看全部 →</button></header>
+              <div id="case-filters" class="filters" aria-label="按状态筛选" hidden></div>
+              <div class="case-columns" id="case-columns" aria-hidden="true" hidden><span>就诊来源</span><span>复核状态</span><span></span></div>
+              <div id="case-list"></div>
+              <div class="pagination" id="case-pagination" hidden>
+                <button class="button" type="button" data-paginate="cases" data-direction="-1">上一页</button>
+                <small></small>
+                <button class="button" type="button" data-paginate="cases" data-direction="1">下一页</button>
+              </div>
+            </section>
+            <aside class="dashboard-side" id="dashboard-side">
+            <section class="surface records" id="pending-list-panel" aria-labelledby="pending-list-title">
+              <header class="panel-head"><h2 id="pending-list-title">待办补件</h2><button class="button text" type="button" data-page="pending">查看全部 →</button></header>
+              <div id="pending-list"></div>
+              <div class="pagination" id="pending-pagination" hidden>
+                <button class="button" type="button" data-paginate="pending" data-direction="-1">上一页</button>
+                <small></small>
+                <button class="button" type="button" data-paginate="pending" data-direction="1">下一页</button>
+              </div>
+            </section>
+            </aside>
+          </div>
+        </section>
+
+        <section id="case-workspace" hidden>
+          <div class="case-crumb"><button type="button" class="button text" data-page="cases">← 我的病例</button></div>
+          <div class="case-review-grid">
+          <div class="case-overview surface">
+            <div class="case-heading">
+              <div><div id="case-badge"></div><h1 id="case-heading" tabindex="-1">病例详情</h1><p id="case-description" class="muted"></p><a id="public-case-source" href="https://portal.gdc.cancer.gov/cases/dfefb76a-ec6b-4cd2-9d45-2e1e4befc7ea" target="_blank" rel="noopener noreferrer" hidden>查看 NCI GDC 公开资料来源 ↗</a></div>
+              <div class="actions">
+                <button type="button" class="button text" data-tab="grants">访问权限</button>
+                <button type="button" class="button text" id="edit-case" disabled>编辑就诊信息</button>
+              </div>
+            </div>
+            <ol class="review-steps" id="review-steps" aria-label="复核进度"></ol>
+          </div>
+          <aside class="case-next" id="case-next" aria-labelledby="next-heading">
+            <div aria-live="polite"><h2 id="next-heading"></h2><p id="next-detail"></p></div>
+            <div class="actions" id="next-actions">
+              <button type="button" class="button primary" id="case-next-action"></button>
+              <button type="button" class="button text" id="send-review" hidden>提交复核</button>
+            </div>
+          </aside>
+          </div>
+          <nav class="case-nav" aria-label="病例详情导航">
+            <button type="button" data-tab="documents" aria-current="page">病例资料</button>
+            <button type="button" data-tab="analysis">资料核验</button>
+            <button type="button" data-tab="progress">复核进度</button>
+            <button type="button" data-tab="issues">补件记录</button>
+            <details id="case-more"><summary>档案与交接 <span aria-hidden="true">⌄</span></summary>
+              <div class="case-menu">
+                <button type="button" data-tab="samples">样本档案</button>
+                <button type="button" data-tab="handoffs">交接清单</button>
+              </div>
+            </details>
+          </nav>
+
+          <div id="document-pane">
+            <div class="panel-actions">
+              <div><h2>病例资料</h2><p class="muted">查看已归档原件与版本，或添加新的资料。</p></div>
+              <button class="button primary" type="button" id="toggle-upload" aria-haspopup="dialog" aria-controls="upload-dialog">＋ 上传资料</button>
+            </div>
+            <dialog class="patient-dialog upload-drawer" id="upload-dialog" aria-labelledby="upload-dialog-title">
+              <div class="drawer-head">
+                <div><h2 id="upload-dialog-title">上传资料</h2><p class="muted" id="drawer-case"></p></div>
+                <button class="button" type="button" id="close-upload" aria-label="关闭上传">×</button>
+              </div>
+            <div class="upload-context" id="upload-context" hidden>
+              <div><strong id="upload-context-title"></strong><p id="upload-context-text"></p></div>
+              <button class="button text" type="button" id="ordinary-upload">上传其他资料</button>
+            </div>
+            <div class="upload-layout" id="upload-controls">
+        <section class="surface upload-panel" aria-label="上传流程">
+          <ol class="upload-steps" aria-label="上传进度">
+            <li aria-current="step"><span>1</span>添加资料</li>
+            <li><span>2</span>核对信息</li>
+            <li><span>3</span>归入病例</li>
+          </ol>
+          <div class="upload-body">
+            <div class="dropzone" id="dropzone">
+              <span class="upload-mark" aria-hidden="true">↑</span>
+              <h2>拖入文件，或从设备选择</h2>
+              <p>PDF、JPG、PNG、CSV 或 XLSX，单份最多 32 MiB</p>
+              <button class="button primary" id="choose-files" type="button" disabled>选择文件</button>
+              <input id="file-input" type="file" accept=".pdf,.jpg,.jpeg,.png,.csv,.xlsx" multiple hidden>
+              <small id="select-case-hint">请先选择或新建病例</small>
+            </div>
+            <div class="stage-heading" id="review-heading" hidden>
+              <h2 tabindex="-1">核对资料信息</h2>
+              <p>请确认资料类型和来源医院，也可以补充检查日期与样本编号。</p>
+            </div>
+            <div class="stage-heading success" id="done-heading" hidden>
+              <span class="upload-mark" aria-hidden="true">✓</span>
+              <div><h2 tabindex="-1">资料已归入病例</h2><p id="done-summary"></p></div>
+            </div>
+            <p id="upload-message" class="notice" role="status" hidden></p>
+            <form id="upload-form">
+              <div id="file-section" hidden>
+                <div class="list-heading"><h2>本次资料</h2><span id="queue-count"></span></div>
+                <div id="file-rows"></div>
+              </div>
+            </form>
+          </div>
+          <footer class="upload-footer">
+            <span id="upload-status" aria-live="polite">尚未选择文件</span>
+            <div class="actions">
+              <button type="button" class="button text" id="back" hidden>返回修改</button>
+              <button type="button" class="button text" id="return-archive" hidden>返回资料</button>
+              <button type="submit" form="upload-form" class="button primary" id="next" disabled>下一步 →</button>
+            </div>
+          </footer>
+        </section>
+
+      </div>
+            </dialog>
+
+            <section class="surface archive-panel" id="archive-panel" hidden>
+              <div class="archive-layout">
+                <div class="archive-index">
+                  <div class="list-heading"><h2>已归档资料</h2><small id="archive-total"></small></div>
+                  <p id="archive-message" class="muted" role="status" hidden></p>
+                  <div id="archive-rows" aria-label="选择资料查看原件"></div>
+                </div>
+                <section id="inline-viewer" class="inline-viewer" aria-label="原件预览" hidden>
+                  <header class="viewer-header">
+                    <div><small id="inline-version"></small><h2 id="inline-title"></h2></div>
+                    <div class="zoom-tools" id="image-zoom" role="group" aria-label="图像缩放" hidden>
+                      <button class="button" type="button" id="zoom-out" aria-label="缩小">−</button>
+                      <button class="button text" type="button" id="zoom-reset" aria-label="还原缩放">100%</button>
+                      <button class="button" type="button" id="zoom-in" aria-label="放大">＋</button>
+                    </div>
+                    <button class="button" type="button" id="expand-preview">放大查看</button>
+                  </header>
+                  <div class="viewer-stage">
+                    <p id="inline-status" class="muted" role="status"></p>
+                    <div id="inline-content"></div>
+                  </div>
+                  <footer class="viewer-actions">
+                    <button class="button text" type="button" id="inline-versions">版本记录</button>
+                    <button class="button text" type="button" id="sample-matches">样本匹配</button>
+                    <button class="button text" type="button" id="inline-replace">上传新版</button>
+                  </footer>
+                </section>
+              </div>
+            </section>
+          </div>
+          <div id="case-tab-content" aria-live="polite" hidden></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="case-dialog" class="patient-dialog" aria-labelledby="new-case-title">
+    <form id="case-form">
+      <h2 id="new-case-title">新建病例</h2>
+      <p class="muted" id="new-case-hint">填写就诊信息后，即可上传病理报告、切片图像等资料。</p>
+      <label>复核原因<input name="review_reason" required maxlength="1000" placeholder="如转院前申请病理复核"></label>
+      <label>原就诊医院<input name="original_hospital" required maxlength="160"></label>
+      <label>就诊日期<input name="visit_date" type="date" required></label>
+      <p class="error" id="case-error" role="alert" hidden></p>
+      <div class="actions"><button class="button" type="button" id="cancel-case">取消</button><button class="button primary" type="submit">创建并上传资料</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="preview-dialog" class="patient-dialog file-preview" aria-labelledby="preview-title">
+    <div class="list-heading"><h2 id="preview-title"></h2><button class="button text" type="button" id="close-preview">关闭</button></div>
+    <div id="preview-content"></div>
+  </dialog>
+
+  <template id="file-template">
+    <article class="upload-file">
+      <div class="file-header">
+        <span class="file-mark" data-ext aria-hidden="true"></span>
+        <div class="file-description"><strong data-filename></strong><small data-size></small></div>
+        <span class="file-state" data-state hidden></span>
+        <div class="file-actions">
+          <button class="button text" type="button" data-preview>预览</button>
+          <button class="button text" type="button" data-remove>移除</button>
+        </div>
+      </div>
+      <div class="file-fields" data-fields hidden>
+        <label>资料类型<select data-field="type"></select></label>
+        <label>来源医院<input data-field="hospital" required maxlength="160"></label>
+        <label>检查日期 <small>选填</small><input data-field="date" type="date"></label>
+        <label>样本编号 <small>选填</small><input data-field="sample" maxlength="80"></label>
+      </div>
+      <p class="file-error" data-error role="alert" hidden></p>
+    </article>
+  </template>
+</body>
+</html>

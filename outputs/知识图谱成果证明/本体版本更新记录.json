@@ -1,0 +1,49 @@
+{
+  "provenance": "internal controlled fixture replay",
+  "compiled_on": "2026-12-10",
+  "previous_version": "relay-phase12/2",
+  "released_version": "case-ontology/1",
+  "mapping_change": {
+    "header": "受理病理编号(院内)",
+    "field": "receiving_accession",
+    "state_before_release": "proposed",
+    "state_after_release": "reviewed and published"
+  },
+  "reference": {
+    "system": "HL7 FHIR",
+    "version": "4.0.1",
+    "element": "Specimen.accessionIdentifier",
+    "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier"
+  },
+  "source_locator": {
+    "document_id": "a8bdf23d-b69e-442a-a901-1caaa0dbbcd1",
+    "version": 1,
+    "locator": {
+      "row": 7,
+      "kind": "table_row",
+      "sheet": "交接清单"
+    },
+    "cell": "F7"
+  },
+  "fixed_input_sha256": "059ab9fcf3d5c4b55d17a9c8079efcd5486806f4652835f69b43ea658be796e3",
+  "before": {
+    "version": "relay-phase12/2",
+    "action": "verify_missing_evidence",
+    "paths": 0
+  },
+  "after": {
+    "version": "case-ontology/1",
+    "action": "review_originals",
+    "paths": 1
+  },
+  "graph_diff": {
+    "added_relations": [
+      "slide_from_block"
+    ],
+    "removed_relations": 0,
+    "changed_relations": 0
+  },
+  "audit_evidence": "work/ontology-evolution-replay.log and work/ontology-evolution-result.json",
+  "deployment_scope": "isolated_test_schema",
+  "audit_log_sha256": "ddb47c7d02e8bfe4edd6c19ca1b3450448099b200074c2de1b2c28c7547f960f"
+}

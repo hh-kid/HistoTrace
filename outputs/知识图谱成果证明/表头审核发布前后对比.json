@@ -1,0 +1,38 @@
+{
+  "header": "受理病理编号(院内)",
+  "field": "receiving_accession",
+  "before": {
+    "status": "proposed",
+    "in_published_mapping": false,
+    "mapping_version": "relay-phase12/2",
+    "complete_paths": 0
+  },
+  "after": {
+    "status": "reviewed_and_published",
+    "in_published_mapping": true,
+    "mapping_version": "case-ontology/1",
+    "complete_paths": 1
+  },
+  "evidence_locator": {
+    "document_id": "a8bdf23d-b69e-442a-a901-1caaa0dbbcd1",
+    "version": 1,
+    "locator": {
+      "row": 7,
+      "kind": "table_row",
+      "sheet": "交接清单"
+    },
+    "cell": "F7"
+  },
+  "standard": {
+    "system": "HL7 FHIR",
+    "version": "4.0.1",
+    "element": "Specimen.accessionIdentifier",
+    "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier"
+  },
+  "fixed_input_sha256": "059ab9fcf3d5c4b55d17a9c8079efcd5486806f4652835f69b43ea658be796e3",
+  "added_relations": [
+    "slide_from_block"
+  ],
+  "data_provenance": "internal synthetic case; authenticated browser/admin workflow replay",
+  "audit_log": "work/ontology-evolution-replay.log"
+}

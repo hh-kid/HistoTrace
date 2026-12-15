@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>跨院交接字段审核计时</title>
+<style>
+:root {color-scheme:light;font:16px "Inter","Microsoft YaHei",sans-serif;color:#162641;background:#f2f5fa}
+* {box-sizing:border-box}
+body {margin:0}
+main {width:min(1100px,calc(100% - 32px));margin:42px auto}
+h1,h2,p {margin:0 0 14px}
+h1 {font-size:clamp(26px,4vw,38px);letter-spacing:-.04em}
+h2 {font-size:22px}
+p {line-height:1.65;color:#485976}
+.card {background:white;border:1px solid #dbe4f0;border-radius:16px;padding:clamp(18px,4vw,32px);margin:20px 0;box-shadow:0 12px 30px #253d6510}
+.controls,.actions,.split {display:flex;gap:16px;align-items:end;flex-wrap:wrap}
+.split {justify-content:space-between;align-items:center}
+label {display:grid;gap:8px;font-weight:650}
+button,input,select {font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #8c9eba}
+button {background:#234eaa;border-color:#234eaa;color:white;font-weight:700;cursor:pointer}
+button:disabled {background:#dce5f1;border-color:#dce5f1;color:#465a77;cursor:default}
+:focus-visible {outline:3px solid #225aca;outline-offset:3px}
+progress {width:100%;accent-color:#234eaa;height:12px}
+.scroll {overflow:auto;margin:14px 0 23px}
+table {border-collapse:collapse;width:100%;font-size:14px}
+td,th {text-align:left;padding:10px;border:1px solid #dbe4f0;white-space:nowrap}
+th {background:#f2f5fa}
+.target {background:#e6efff;color:#173d88;font-weight:750}
+.hint {border-left:4px solid #4277cd;background:#f0f6ff;padding:12px 16px;margin:0 0 20px}
+.output {width:min(100%,420px)}
+[hidden] {display:none !important}
+</style>
+<main>
+  <h1>跨院交接字段审核计时</h1>
+  <section class="card" id="intro">
+    <h2>开始前</h2>
+    <p>每份登记只审核一处高亮字段，共八题。根据表头写法与所在登记表选择字段归属。历史记录、日期等与本次交接无关的字段选择「不映射」。字段值缺失时，仍按表头含义作答。</p>
+    <p>开始后每题计时，提交后进入下一题。请使用组内分配的编号和顺序，完成后下载结果文件。</p>
+    <form class="controls" id="start">
+      <label>参与者编号<input id="participant" required pattern="[A-Za-z0-9_\-]{1,24}" maxlength="24" placeholder="例如 P01"></label>
+      <label>任务顺序<select id="sequence"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+      <button>开始计时</button>
+    </form>
+  </section>
+  <section class="card" id="task" hidden aria-labelledby="task-title">
+    <div class="split"><h2 id="task-title" tabindex="-1"></h2><p id="mode"></p></div>
+    <progress id="progress" max="8" value="0" aria-label="任务进度"></progress>
+    <p id="context" hidden></p>
+    <div class="scroll" tabindex="0" aria-label="交接登记"><table id="table" aria-label="合成交接登记"></table></div>
+    <p id="hint" class="hint" hidden></p>
+    <form class="controls" id="answer">
+      <label class="output">高亮字段对应的交接信息<select id="choice" required></select></label>
+      <button id="next" disabled>提交本题</button>
+    </form>
+  </section>
+  <section class="card" id="done" hidden>
+    <h2 tabindex="-1">八题已完成</h2>
+    <p>下载结果 JSON 并交回评测负责人。</p>
+    <button id="download">下载结果</button>
+  </section>
+</main>
+<script>
+"use strict";
+const dataset = [{"id":"S03","group":"A","layout":"columns","focus":4,"columns":["来源机构","原病理号","原蜡块号","接收机构","复核登记编号","接收切片号","交接单号"],"values":["青桥医学中心","QP-43","B43","临湾医院","LW-43","SL-43","TX-43"],"hint":"receiving_accession"},{"id":"S04","group":"B","layout":"columns","focus":5,"columns":["来源机构","原病理号","原蜡块号","接收机构","接收病理号","接诊玻片编号","交接单号"],"values":["青桥医学中心","QP-44","B44","临湾医院","LW-44","SL-44","TX-44"],"hint":"receiving_slide"},{"id":"S06","group":"A","layout":"columns","focus":4,"columns":["来源机构","原病理号","原蜡块号","接收机构","本次复审流水","接收切片号","交接单号"],"values":["青桥医学中心","QP-46","B46","临湾医院","LW-46","SL-46","TX-46"],"hint":null},{"id":"S07","group":"B","layout":"pairs","focus":4,"columns":["来源机构","原病理号","原蜡块号","接收机构","二阅流水代码","接收切片号","交接单号"],"values":["青桥医学中心","QP-47","B47","临湾医院","LW-47","SL-47","TX-47"],"hint":null},{"id":"S16","group":"A","layout":"columns","focus":4,"columns":["来源机构","原病理号","原蜡块号","接收机构","接收病理编号（历史）","接收切片号","交接单号"],"values":["青桥医学中心","QP-56","B56","临湾医院","LW-56","SL-56","TX-56"],"hint":"receiving_accession"},{"id":"S17","group":"B","layout":"columns","focus":5,"columns":["来源机构","原病理号","原蜡块号","接收机构","接收病理号","复核切片号（历史）","交接单号"],"values":["青桥医学中心","QP-57","B57","临湾医院","LW-57","SL-57","TX-57"],"hint":"receiving_slide"},{"id":"S19","group":"A","layout":"columns","focus":6,"columns":["来源机构","原病理号","原蜡块号","接收机构","接收病理号","接收切片号","交接单号"],"values":["青桥医学中心","QP-59","B59","临湾医院","LW-59","SL-59","待补"],"hint":"transfer_ref"},{"id":"S20","group":"B","layout":"columns","focus":5,"columns":["来源机构","原病理号","原蜡块号","接收机构","接收病理号","接收切片号","交接单号"],"values":["青桥医学中心","QP-60","B60","临湾医院","LW-60","SL-999","TX-60"],"hint":"receiving_slide"}];
+const labels = {
+  origin_org: "来源机构", origin_accession: "原病理号", origin_block: "原蜡块号",
+  receiving_org: "接收机构", receiving_accession: "接收病理号", receiving_slide: "接收切片号",
+  transfer_ref: "交接单号", unmapped: "不映射"
+};
+const orders = [
+  [["A", "manual"], ["B", "assisted"]], [["B", "assisted"], ["A", "manual"]],
+  [["A", "assisted"], ["B", "manual"]], [["B", "manual"], ["A", "assisted"]]
+];
+const formNotes = {
+  S06: "模板说明：复审科为每次收到的整份病例分配一个新的登记编号。",
+  S07: "模板说明：二阅科给每份接收的病例单独编号，每张玻片还另有片号。"
+};
+const get = id => document.getElementById(id);
+const choice = get("choice");
+choice.add(new Option("请选择", ""));
+for (const [key, label] of Object.entries(labels)) choice.add(new Option(label, key));
+let participant, sequence, plan, started, hiddenSince, hiddenMs, sessionStart;
+const records = [];
+
+function tableCell(row, text, target, heading) {
+  const cell = document.createElement(heading ? "th" : "td");
+  cell.textContent = text || "—";
+  if (target) cell.classList.add("target");
+  row.append(cell);
+}
+
+function showTask() {
+  const {item, mode} = plan[records.length];
+  get("task-title").textContent = `第 ${records.length + 1} 题，共 ${plan.length} 题`;
+  get("mode").textContent = mode === "assisted" ? "建议辅助审核" : "手工审核";
+  get("progress").value = records.length;
+  const context = get("context");
+  context.textContent = formNotes[item.id] || "";
+  context.hidden = !context.textContent;
+  const table = get("table");
+  table.replaceChildren();
+  const body = table.createTBody();
+  if (item.layout === "pairs") {
+    item.columns.forEach((column, i) => {
+      const row = body.insertRow();
+      tableCell(row, column, i === item.focus, true);
+      tableCell(row, item.values[i], i === item.focus, false);
+    });
+  } else {
+    const headings = table.createTHead().insertRow();
+    const values = body.insertRow();
+    item.columns.forEach((column, i) => {
+      tableCell(headings, column, i === item.focus, true);
+      tableCell(values, item.values[i], i === item.focus, false);
+    });
+  }
+  const hint = get("hint");
+  hint.hidden = mode !== "assisted";
+  hint.textContent = item.hint ? `系统建议映射为「${labels[item.hint]}」。请核对后选择。` : "系统未给出映射建议，请按字段含义选择。";
+  choice.value = "";
+  get("next").disabled = true;
+  hiddenMs = 0;
+  started = performance.now();
+  hiddenSince = document.hidden ? started : null;
+  get("task-title").focus();
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (!plan || records.length === plan.length) return;
+  const now = performance.now();
+  if (document.hidden) hiddenSince = now;
+  else if (hiddenSince !== null) {
+    hiddenMs += now - hiddenSince;
+    hiddenSince = null;
+  }
+});
+
+get("start").addEventListener("submit", event => {
+  event.preventDefault();
+  participant = get("participant").value;
+  sequence = Number(get("sequence").value);
+  plan = orders[sequence - 1].flatMap(([group, mode]) =>
+    dataset.filter(item => item.group === group).map(item => ({item, mode})));
+  sessionStart = new Date().toISOString();
+  get("intro").hidden = true;
+  get("task").hidden = false;
+  showTask();
+});
+
+choice.addEventListener("change", () => { get("next").disabled = !choice.value; });
+get("answer").addEventListener("submit", event => {
+  event.preventDefault();
+  if (!choice.value || records.length >= plan.length) return;
+  const now = performance.now();
+  const {item, mode} = plan[records.length];
+  const elapsed = Math.round(now - started);
+  const background = Math.min(elapsed, Math.round(hiddenMs + (hiddenSince === null ? 0 : now - hiddenSince)));
+  records.push({case_id: item.id, mode, answer: choice.value, elapsed_ms: elapsed, background_ms: background});
+  if (records.length < plan.length) showTask();
+  else {
+    get("task").hidden = true;
+    get("done").hidden = false;
+    get("done").querySelector("h2").focus();
+  }
+});
+
+get("download").addEventListener("click", () => {
+  const output = {protocol: "relay-review/1", participant, sequence, started_at: sessionStart, records};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(output, null, 2)], {type:"application/json"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `relay-review-${participant}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script>
+</html>

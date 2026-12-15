@@ -1,0 +1,2 @@
+# Preserve the exact bytes checked by check.py on Windows and Linux.
+* -text

@@ -1,0 +1,210 @@
+{
+  "workflow_version": "1.4.0",
+  "product": "跨院病理复核与诊疗资料接力系统",
+  "evidence_policy": {
+    "case_facts": "仅来自当次 MCP 返回的授权资料、固定版本和证据定位",
+    "domain_context": "仅来自本次标准检索或明确标注为通用解释的知识库结果",
+    "decision_boundary": "Agent 输出复核状态和下一步核对建议，不自动诊断、分级或处置",
+    "scope_label": "内部构造资料必须保留 internal_test 标记，不能表述为真实跨院验证"
+  },
+  "mcp_tools": [
+    {
+      "name": "read_document_review_evidence",
+      "stage": "资料盘点",
+      "side_effects": "read_only"
+    },
+    {
+      "name": "query_document_review_relations",
+      "stage": "字段关系核验",
+      "side_effects": "read_only"
+    },
+    {
+      "name": "query_document_review_graph",
+      "stage": "多跳路径推理",
+      "side_effects": "read_only"
+    },
+    {
+      "name": "validate_document_review_decision",
+      "stage": "Agent 决策与证据回执校验",
+      "side_effects": "read_only"
+    },
+    {
+      "name": "audit_document_review_paths",
+      "stage": "独立复算切片到报告的已确认路径与断点",
+      "side_effects": "read_only"
+    },
+    {
+      "name": "rank_handover_header_candidates",
+      "stage": "低资源陌生表头候选排序与选择性弃权",
+      "side_effects": "read_only"
+    },
+    {
+      "name": "lookup_public_pathology_evidence",
+      "stage": "公开数据资产检索",
+      "side_effects": "read_only"
+    },
+    {
+      "name": "lookup_pathology_standards",
+      "stage": "行业规范检索",
+      "side_effects": "read_only"
+    },
+    {
+      "name": "audit_multimodal_answer_tool",
+      "stage": "风险与引用校验",
+      "side_effects": "read_only"
+    }
+  ],
+  "ontology_evolution": {
+    "algorithm": "ontology-evidence-fusion/1.1",
+    "mcp_candidate_tool": "rank_handover_header_candidates",
+    "path_gate": "confirmed-edge-path-gate/1.0",
+    "standard_alignment": {
+      "system": "HL7 FHIR",
+      "release": "4.0.1",
+      "alignment_version": "pathology-ontology-alignment/2",
+      "catalog_version": "pathology-standards/2"
+    },
+    "candidate_generation": "多视角弱监督证据融合与选择性弃权",
+    "signals": [
+      "已审核别名",
+      "表头角色词与实体词",
+      "Excel 邻接上下文",
+      "交接行结构与重复表头支持",
+      "HL7 FHIR R4 字段对齐",
+      "互斥角色与实体类型反证"
+    ],
+    "score_semantics": "evidence_points_not_probability",
+    "publication_policy": "administrator_review_required",
+    "evolution_loop": [
+      "发现未知表头并保留原件坐标",
+      "排序候选并显示证据与备选",
+      "低证据或高歧义时弃权",
+      "管理员审核并发布不可变本体版本",
+      "在相同资料快照上比较图谱关系和路径差异"
+    ],
+    "evaluation_required": [
+      "按模板或来源机构隔离的独立表头集",
+      "Top-1 准确率与 Top-3 召回率",
+      "弃权覆盖率和风险曲线",
+      "不支持表头误接收率",
+      "错误映射数",
+      "标准对齐正确率",
+      "人工审核时间"
+    ],
+    "evaluation_tool": "backend/pathology_kg/evaluate_ontology.py",
+    "evaluation_claims_allowed_only_after_independent_grouped_holdout": true
+  },
+  "agents": [
+    {
+      "name": "pathology_document_review",
+      "skill": "pathology-document-verification",
+      "required_tools": [
+        "read_document_review_evidence",
+        "query_document_review_relations",
+        "validate_document_review_decision",
+        "audit_document_review_paths"
+      ],
+      "conditional_tools": ["query_document_review_graph", "knowledge_base_search"],
+      "output_contract": [
+        "status",
+        "reason",
+        "basis_refs",
+        "receipts",
+        "validation_scope"
+      ],
+      "knowledge_scope": {
+        "indices": [
+          "pathology-standards",
+          "pathology-handover-process"
+        ],
+        "runtime_document_allowlist": true,
+        "source_labels": {
+          "industry_standards": "行业标准检索结果，可用于解释流程依据",
+          "internal_test": "项目内部流程语料，只能提供操作提示，不能作为真实病例或外部标准证据"
+        }
+      },
+      "server_gate": "对照资料快照、有效引用编号和实际 MCP 调用记录；行业标准与内部流程资料分开标识"
+    },
+    {
+      "name": "pathology_evidence_review",
+      "skill": "public-pathology-review",
+      "required_tools": [
+        "lookup_public_pathology_evidence",
+        "knowledge_base_search"
+      ],
+      "output_contract": [
+        "case_code",
+        "sample_code",
+        "portion_code",
+        "slide_code",
+        "report_pages"
+      ],
+      "server_gate": "由公开登记快照独立复算关键关系并校验资料哈希"
+    },
+    {
+      "name": "pathology_visual_evidence_review",
+      "skill": "pathology-visual-observation-review",
+      "required_tools": [],
+      "conditional_tools": [],
+      "output_contract": ["visible_facts", "uncertain_items", "source_location"]
+    },
+    {
+      "name": "pathology_domain_context",
+      "skill": "pathology-domain-context-review",
+      "required_tools": ["rank_handover_header_candidates", "lookup_pathology_standards"],
+      "conditional_tools": [],
+      "output_contract": ["case_facts", "standard_context", "unknowns"]
+    },
+    {
+      "name": "pathology_safety_auditor",
+      "skill": "pathology-multimodal-safety-audit",
+      "required_tools": [],
+      "conditional_tools": [],
+      "output_contract": ["unsupported_claims", "clinical_boundary", "uncertainty"],
+      "server_gate": "编排层 MCP 预审计结果作为输入；模型意见后由后端复核最终答复"
+    },
+    {
+      "name": "pathology_doctor_assistant",
+      "skill": "pathology-doctor-response-coordinator",
+      "required_tools": [],
+      "conditional_tools": [],
+      "output_contract": ["answer", "sources", "unconfirmed_items", "next_review_step"],
+      "server_gate": "编排层传入 MCP 预审计结果；最终答复由后端调用 MCP 规则审计，工具不可用时拒绝返回未审计结果"
+    }
+  ],
+  "execution_flows": [
+    {
+      "name": "跨文档资料核验",
+      "sequence": [
+        "read_document_review_evidence",
+        "knowledge_base_search: industry standards",
+        "knowledge_base_search: internal process guidance",
+        "query_document_review_relations",
+        "query_document_review_graph_if_available",
+        "audit_document_review_paths",
+        "pathology-document-verification",
+        "server_snapshot_and_receipt_gate"
+      ],
+      "decision_modes": [
+        "verified",
+        "conflict",
+        "insufficient_evidence",
+        "needs_review"
+      ]
+    },
+    {
+      "name": "图片与 PDF 多 Agent 复核",
+      "sequence": [
+        "local_vision_observation",
+        "lookup_pathology_standards_via_mcp_when_relevant",
+        "pathology_visual_evidence_review",
+        "pathology_domain_context",
+        "audit_multimodal_answer_tool_pre_audit",
+        "pathology_safety_auditor",
+        "pathology_doctor_assistant",
+        "server_side_mcp_audit_gate"
+      ],
+      "failure_policy": "缺少必需 MCP 调用或最终审计不可用时，不返回已验证结论"
+    }
+  ]
+}

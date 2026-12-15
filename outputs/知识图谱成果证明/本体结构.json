@@ -1,0 +1,69 @@
+{
+  "version": "case-graph/2",
+  "evidence_rule_version": "evidence-rules/3",
+  "node_kinds": [
+    {
+      "kind": "slide",
+      "identifier": "slide_no",
+      "issuer_scope": "接收机构 + 接收病理号"
+    },
+    {
+      "kind": "block",
+      "identifier": "block_no",
+      "issuer_scope": "原院机构 + 原病理号"
+    },
+    {
+      "kind": "sample",
+      "identifier": "sample_no",
+      "issuer_scope": "原院机构 + 原病理号"
+    },
+    {
+      "kind": "report",
+      "identifier": "report_no",
+      "issuer_scope": "原院机构 + 原病理号 + 报告文件身份"
+    }
+  ],
+  "relations": [
+    {
+      "relation": "slide_from_block",
+      "source": "slide",
+      "target": "block",
+      "semantics": "切片制自蜡块",
+      "evidence": "标签 + 同一交接清单记录"
+    },
+    {
+      "relation": "block_from_sample",
+      "source": "block",
+      "target": "sample",
+      "semantics": "蜡块源于样本",
+      "evidence": "送检单明确样本—蜡块对应"
+    },
+    {
+      "relation": "report_based_on_sample",
+      "source": "report",
+      "target": "sample",
+      "semantics": "报告基于样本",
+      "evidence": "病理报告中的样本标识"
+    }
+  ],
+  "evidence": [
+    "document_id",
+    "version",
+    "sha256",
+    "locator",
+    "field_evidence",
+    "issuing_org",
+    "scope"
+  ],
+  "edge_status": [
+    "confirmed",
+    "needs_review",
+    "conflict"
+  ],
+  "path_policy": "只遍历 confirmed 边；缺失、冲突、低置信度、多个父节点会产生断点或冲突，不确认完整路径。",
+  "standards": {
+    "system": "HL7 FHIR",
+    "version": "4.0.1",
+    "mapping": "outputs/知识图谱成果证明/标准术语映射表.csv"
+  }
+}

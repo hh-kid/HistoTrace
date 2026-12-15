@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="520" viewBox="0 0 1100 520">
+<rect width="1100" height="520" fill="#fff"/>
+<text x="48" y="50" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#172b4d" text-anchor="start">图谱更新前后的路径分类指标</text>
+<text x="48" y="82" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="400" fill="#52627a" text-anchor="start">22 例内部受控病例 · 同一冻结输入 · 11 个正例 + 11 个负例</text>
+<text x="300" y="155" font-family="Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#172b4d" text-anchor="middle">正确确认</text>
+<text x="460" y="155" font-family="Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#172b4d" text-anchor="middle">漏确认</text>
+<text x="610" y="155" font-family="Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#172b4d" text-anchor="middle">误确认</text>
+<text x="760" y="155" font-family="Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#172b4d" text-anchor="middle">正确拒绝</text>
+<text x="940" y="155" font-family="Microsoft YaHei, sans-serif" font-size="17" font-weight="700" fill="#172b4d" text-anchor="middle">整例准确率</text>
+<rect x="48" y="178" width="1004" height="58" rx="8" fill="#edf3fb"/>
+<text x="65" y="215" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="700" fill="#172b4d" text-anchor="start">内置映射</text>
+<text x="300" y="215" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#172b4d" text-anchor="middle">3</text>
+<text x="460" y="215" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#172b4d" text-anchor="middle">8</text>
+<text x="610" y="215" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#172b4d" text-anchor="middle">1</text>
+<text x="760" y="215" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#172b4d" text-anchor="middle">10</text>
+<text x="940" y="215" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#172b4d" text-anchor="middle">59.09%</text>
+<rect x="48" y="262" width="1004" height="58" rx="8" fill="#edf3fb"/>
+<text x="65" y="299" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="700" fill="#172b4d" text-anchor="start">语境候选</text>
+<text x="300" y="299" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#172b4d" text-anchor="middle">8</text>
+<text x="460" y="299" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#172b4d" text-anchor="middle">3</text>
+<text x="610" y="299" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#172b4d" text-anchor="middle">0</text>
+<text x="760" y="299" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#172b4d" text-anchor="middle">11</text>
+<text x="940" y="299" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#172b4d" text-anchor="middle">86.36%</text>
+<rect x="48" y="400" width="1004" height="90" rx="8" fill="#fff3dc"/>
+<text x="62" y="428" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#704f18" text-anchor="start">对照同一冻结集上的内置字段映射与语境候选策略，路径决策为 TP / FN / FP / TN。</text>
+<text x="62" y="454" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#704f18" text-anchor="start">当前候选规则拒绝历史编号并保留人工审核。结果仅覆盖 22 例内部受控病例。</text>
+<text x="62" y="478" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="400" fill="#704f18" text-anchor="start">所有受控集指标来自项目组构造病例，不能解释为真实临床或真实跨院准确率。</text>
+</svg>

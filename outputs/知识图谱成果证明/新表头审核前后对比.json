@@ -1,0 +1,31 @@
+{
+  "case_id": "S03",
+  "provenance": "internal controlled fixture",
+  "header": "复核登记编号",
+  "gold_field": "receiving_accession",
+  "before_mapping": null,
+  "before_candidate_status": "proposed",
+  "after_candidate_status": "proposed",
+  "candidate_field": "receiving_accession",
+  "evidence_locator": {
+    "document_id": "00000000-0000-0000-0000-000000000004",
+    "version": 1,
+    "locator": {
+      "kind": "table_row",
+      "sheet": "交接记录",
+      "row": 1
+    },
+    "cell": "E1"
+  },
+  "before_path_tp_fp_fn": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 1
+  },
+  "after_candidate_accepted_tp_fp_fn": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+  },
+  "review_note": "候选需要管理员审核。冻结集上的自动采纳结果不能证明外部模板泛化，不应跳过本体审核发布。"
+}

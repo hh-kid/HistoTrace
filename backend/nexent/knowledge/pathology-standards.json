@@ -1,0 +1,96 @@
+{
+  "version": "pathology-standards/2",
+  "retrieved_on": "2026-12-08",
+  "entries": [
+    {
+      "id": "FHIR-ACCESSION",
+      "title": "病理受理号与样本号",
+      "source": "HL7 FHIR R4 4.0.1",
+      "section": "Specimen.accessionIdentifier",
+      "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier",
+      "interpretation": "病理实验室受理标本时分配的编号。依当地实验室流程，受理号和样本号可以不同。",
+      "application": "受理号不能直接当样本号使用。跨院核验时同时检查编号的发号机构。"
+    },
+    {
+      "id": "FHIR-ISSUER",
+      "title": "编号命名空间与发号机构",
+      "source": "HL7 FHIR R4 4.0.1",
+      "section": "Identifier.system / Identifier.assigner",
+      "url": "https://hl7.org/fhir/R4/datatypes-definitions.html#Identifier.assigner",
+      "interpretation": "system 给出编号值的命名空间，assigner 记录分配编号的机构。",
+      "application": "不同机构的同号标本保持分离。寻找能够把两院编号明确对应起来的交接依据。"
+    },
+    {
+      "id": "FHIR-ORGANIZATION",
+      "title": "医疗机构标识字段",
+      "source": "HL7 FHIR R4 4.0.1",
+      "section": "Organization.identifier",
+      "url": "https://hl7.org/fhir/R4/organization-definitions.html#Organization.identifier",
+      "interpretation": "Organization.identifier 表示组织在特定标识系统中的业务标识。",
+      "application": "交接表中的原院机构和接收院机构映射到不同的机构实体。编号相同或名称相似不能证明机构相同。"
+    },
+    {
+      "id": "FHIR-PARENT",
+      "title": "切片、蜡块与来源标本",
+      "source": "HL7 FHIR R4 4.0.1",
+      "section": "Specimen.parent",
+      "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.parent",
+      "interpretation": "parent 引用来源标本，例如对标本作提取或处理时使用。",
+      "application": "同一接收切片出现两个候选原蜡块时，核对交接行和送检单的来源关系。"
+    },
+    {
+      "id": "FHIR-REPORT",
+      "title": "病理报告所依据的标本",
+      "source": "HL7 FHIR R4 4.0.1",
+      "section": "DiagnosticReport.specimen",
+      "url": "https://hl7.org/fhir/R4/diagnosticreport-definitions.html#DiagnosticReport.specimen",
+      "interpretation": "该字段描述诊断报告基于哪些标本。",
+      "application": "核对报告原页与原院样本标识。报告与切片共享样本也需要交接证据来连接具体切片。"
+    },
+    {
+      "id": "FHIR-DOCUMENTREFERENCE",
+      "title": "交接凭证的文档标识",
+      "source": "HL7 FHIR R4 4.0.1",
+      "section": "DocumentReference.identifier",
+      "url": "https://hl7.org/fhir/R4/documentreference-definitions.html#DocumentReference.identifier",
+      "interpretation": "DocumentReference.identifier 表示文档在其标识系统中的业务标识。",
+      "application": "交接单号可以映射为凭证文档的标识字段；该映射描述字段语义，不证明交接单内容真实或已完成交接。"
+    },
+    {
+      "id": "DICOM-ID",
+      "title": "标本与容器编号及发号方",
+      "source": "DICOM PS3.3",
+      "section": "C.7.6.22 Specimen Module",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.7.6.22.html",
+      "interpretation": "模块定义 Container Identifier (0040,0512) 与 Specimen Identifier (0040,0551)，并分别定义发号方序列。",
+      "application": "切片标签的容器号、标本号和受理号分别取证。字符相同只能表明读值相同。"
+    },
+    {
+      "id": "DICOM-LABEL",
+      "title": "全视野数字切片图像标签",
+      "source": "DICOM PS3.3",
+      "section": "C.8.12.4 Specimen Label in Image (0048,0010)",
+      "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.12.4.html",
+      "interpretation": "该属性标明可见标本标签是否存在于图像中。",
+      "application": "标签模糊或 OCR 低置信时打开原始标签复查，必要时请求清晰图。置信阈值属于本系统。"
+    },
+    {
+      "id": "YALE-CONSULT",
+      "title": "送外院病理会诊的原表字段",
+      "source": "Yale Pathology Labs CY26 公开申请表",
+      "section": "第 1 页 Specimen Information",
+      "url": "https://medicine.yale.edu/download-file/9ed64a56-339a-4deb-bdec-2b21c4559f2f/",
+      "interpretation": "原表把 Accession#、# of Slides、# of Blocks 分列。后两栏填数量。",
+      "application": "核对具体对应关系时需要原院蜡块号与接收切片号的交接明细。会诊申请表上的数量只用于盘点。"
+    },
+    {
+      "id": "YALE-PREPARATION",
+      "title": "分区语义与同名 block#",
+      "source": "Yale GTD 会诊表 Rev. 12-5-2025",
+      "section": "第 1 页 Tissue Preparation",
+      "url": "https://medicine.yale.edu/download-file/35f54c00-e055-4789-9fc3-c4d57c05e5b7/",
+      "interpretation": "Paraffin 与 Frozen 两栏均出现 part#、block#。part# 表示部分编号。",
+      "application": "结合分区识别编号对象。只有 Paraffin 栏的 block# 可作为石蜡块号候选，仍需核对所属机构及对应关系。"
+    }
+  ]
+}

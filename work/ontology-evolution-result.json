@@ -1,0 +1,44 @@
+{
+  "data_provenance": "synthetic",
+  "candidate": {
+    "header": "受理病理编号(院内)",
+    "suggested_field": "receiving_accession",
+    "reason": "header_role_and_subject_match",
+    "status": "proposed",
+    "review": null,
+    "evidence": [
+      {
+        "document_id": "a8bdf23d-b69e-442a-a901-1caaa0dbbcd1",
+        "version": 1,
+        "locator": {
+          "row": 7,
+          "kind": "table_row",
+          "sheet": "交接清单"
+        },
+        "cell": "F7"
+      }
+    ],
+    "standard": {
+      "system": "HL7 FHIR",
+      "version": "4.0.1",
+      "element": "Specimen.accessionIdentifier",
+      "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier"
+    }
+  },
+  "input_hash": "059ab9fcf3d5c4b55d17a9c8079efcd5486806f4652835f69b43ea658be796e3",
+  "before": {
+    "version": "relay-phase12/2",
+    "action": "verify_missing_evidence",
+    "paths": 0
+  },
+  "after": {
+    "version": "case-ontology/1",
+    "action": "review_originals",
+    "paths": 1
+  },
+  "added_relations": [
+    "slide_from_block"
+  ],
+  "removed_relations": 0,
+  "changed_relations": 0
+}

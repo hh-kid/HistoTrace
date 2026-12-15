@@ -1,0 +1,109 @@
+{
+  "agent_id": 8,
+  "agent_info": {
+    "8": {
+      "enable_context_manager": true,
+      "agent_id": 8,
+      "tenant_id": "local",
+      "name": "pathology_document_review",
+      "display_name": "上传病例资料核验",
+      "description": "通过短时授权读取所选版本的字段核验状态",
+      "author": null,
+      "max_steps": 6,
+      "requested_output_tokens": null,
+      "is_main_agent": true,
+      "provide_run_summary": false,
+      "allow_chat_metadata": false,
+      "allow_mcp_header_passthrough": false,
+      "enable_memory": false,
+      "enable_protocol_repair_retry": true,
+      "verification_config": null,
+      "context_policy": null,
+      "prompt": "你是医生的资料核验助手。先运行请求给出的代码读取 Skill 和证据目录。再实际调用 query_document_review_relations，传原票据和目录中全部 available=true 的关系编号。没有可用关系时跳过。将工具返回的 value_ref 用作集合元素，按 Skill 判断。输出 JSON 含 priority、status、reason、fields、basis_refs、receipts。receipts 使用每条查询实际返回的 receipt。",
+      "enabled": true,
+      "tools": [
+        {
+          "class_name": "read_document_review_evidence",
+          "name": "read_document_review_evidence",
+          "description": "Read selected document versions and available relation references without any relation outcome.",
+          "description_zh": null,
+          "inputs": "{'ticket': {'title': 'Ticket', 'type': 'string', 'description': 'see tool description'}}",
+          "output_type": "object",
+          "params": {},
+          "source": "mcp",
+          "usage": "pathology_public_evidence",
+          "metadata": null,
+          "labels": null
+        },
+        {
+          "class_name": "query_document_review_relations",
+          "name": "query_document_review_relations",
+          "description": "Read scoped comparison inputs for selected references from the version manifest.",
+          "description_zh": null,
+          "inputs": "{'ticket': {'title': 'Ticket', 'type': 'string', 'description': 'see tool description'}, 'relation_refs': {'items': {'type': 'string'}, 'title': 'Relation Refs', 'type': 'array', 'description': 'see tool description'}}",
+          "output_type": "object",
+          "params": {},
+          "source": "mcp",
+          "usage": "pathology_public_evidence",
+          "metadata": null,
+          "labels": null
+        },
+        {
+          "class_name": "query_document_review_graph",
+          "name": "query_document_review_graph",
+          "description": "Read ticket-scoped graph topology for multi-hop document review.",
+          "description_zh": null,
+          "inputs": "{'ticket': {'title': 'Ticket', 'type': 'string', 'description': 'see tool description'}}",
+          "output_type": "object",
+          "params": {},
+          "source": "mcp",
+          "usage": "pathology_public_evidence",
+          "metadata": null,
+          "labels": null
+        },
+        {
+          "class_name": "KnowledgeBaseSearchTool",
+          "name": "knowledge_base_search",
+          "description": "Performs a local knowledge base search based on your query then returns the top search results. A tool for retrieving domain-specific knowledge, documents, and information stored in the local knowledge base. Use this tool when users ask questions related to specialized knowledge, technical documentation, domain expertise, personal notes, or any information that has been indexed in the knowledge base. Suitable for queries requiring access to stored knowledge that may not be publicly available.",
+          "description_zh": "执行本地知识库检索并返回最相关的结果。",
+          "inputs": "{\"query\": {\"type\": \"string\", \"description\": \"The search query to perform.\", \"description_zh\": \"要执行的搜索查询词\"}, \"index_names\": {\"type\": \"array\", \"description\": \"The list of index names to search\", \"description_zh\": \"要索引的知识库\", \"nullable\": true}}",
+          "output_type": "string",
+          "params": {
+            "top_k": 4,
+            "index_names": [
+              "2-b1fca9af07174c7188ab2ff1481b72c2"
+            ],
+            "search_mode": "hybrid",
+            "rerank": false,
+            "rerank_model_name": ""
+          },
+          "source": "local",
+          "usage": null,
+          "metadata": {},
+          "labels": null
+        }
+      ],
+      "managed_agents": [],
+      "model_ids": [
+        5
+      ],
+      "model_names": [
+        "华为盘古 openPangu 2.1 Pro"
+      ],
+      "business_logic_model_id": null,
+      "business_logic_model_name": null,
+      "skill_names": [
+        "pathology-document-verification"
+      ],
+      "model_params_override": null,
+      "greeting_message": null,
+      "example_questions": null
+    }
+  },
+  "mcp_info": [
+    {
+      "mcp_server_name": "pathology_public_evidence",
+      "mcp_url": "http://127.0.0.1:8021/mcp"
+    }
+  ]
+}

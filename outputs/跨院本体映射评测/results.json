@@ -1,0 +1,3386 @@
+{
+  "fixture_version": "relay-mapping-eval/1",
+  "fixture_sha256": "e35396398c9785ac009ddcd9f13ed99f1eef464e978dee2f763ca6610204fc20",
+  "backend_sha256": {
+    "app/graph_supplement.py": "4db6295f1e1ba0ae9142b4871d9193ca9296375298e5de5709161c7a68904de1",
+    "pathology_kg/graph.py": "ae6ee9127263bc60e27e3d10d14607692de4c8c0f86f3e5988d79de23b4705f6",
+    "pathology_kg/handover.py": "2e75f81ac9732804226e33fb83d21fb2ce004e92d081bacf961321e1e0cdbe98",
+    "pathology_kg/model.py": "9896b2317c7803c92970da9ba5ea8323411218d0f6f5d39059db54d4e45d9dc4",
+    "pathology_kg/relay.py": "0b6ced954faf42bebd0d516b8a8172e1430061a7a836b2887a1d9c21ff9d9ba3"
+  },
+  "field_summary": {
+    "synthetic": {
+      "built_in": {
+        "tp": 126,
+        "fp": 0,
+        "fn": 20,
+        "tn": 3,
+        "n": 149,
+        "accuracy": 0.865772,
+        "precision": 1.0,
+        "recall": 0.863014,
+        "f1": 0.926471,
+        "coverage": 0.845638
+      },
+      "suggestions": {
+        "tp": 143,
+        "fp": 0,
+        "fn": 3,
+        "tn": 3,
+        "n": 149,
+        "accuracy": 0.979866,
+        "precision": 1.0,
+        "recall": 0.979452,
+        "f1": 0.989619,
+        "coverage": 0.959732
+      }
+    },
+    "public": {
+      "built_in": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 13,
+        "n": 14,
+        "accuracy": 0.928571,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "coverage": 0.0
+      },
+      "suggestions": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "tn": 13,
+        "n": 14,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "coverage": 0.071429
+      }
+    },
+    "non_dictionary": {
+      "built_in": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 20,
+        "tn": 3,
+        "n": 23,
+        "accuracy": 0.130435,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "coverage": 0.0
+      },
+      "suggestions": {
+        "tp": 17,
+        "fp": 0,
+        "fn": 3,
+        "tn": 3,
+        "n": 23,
+        "accuracy": 0.869565,
+        "precision": 1.0,
+        "recall": 0.85,
+        "f1": 0.918919,
+        "coverage": 0.73913
+      }
+    }
+  },
+  "path_summary": {
+    "built_in": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 8,
+      "negative_cases_with_fp": 0,
+      "positive_cases": 11,
+      "negative_cases": 11
+    },
+    "accept_all": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 3,
+      "negative_cases_with_fp": 0,
+      "positive_cases": 11,
+      "negative_cases": 11
+    },
+    "correct_candidates_only": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 3,
+      "negative_cases_with_fp": 0,
+      "positive_cases": 11,
+      "negative_cases": 11
+    }
+  },
+  "handover_row_match": {
+    "scope": "internal_structured_table_fixtures_before_ocr",
+    "tested_cases": 21,
+    "exact_case_match": 0.809524,
+    "tp_cells": 155,
+    "fp_cells": 1,
+    "fn_cells": 15,
+    "precision": 0.99359,
+    "recall": 0.911765,
+    "f1": 0.95092
+  },
+  "path_decision_classification": {
+    "built_in": {
+      "tp": 3,
+      "tn": 11,
+      "fp": 0,
+      "fn": 8,
+      "accuracy": 0.636364,
+      "precision": 1.0,
+      "recall": 0.272727,
+      "specificity": 1.0,
+      "f1": 0.428571
+    },
+    "accept_all": {
+      "tp": 8,
+      "tn": 11,
+      "fp": 0,
+      "fn": 3,
+      "accuracy": 0.863636,
+      "precision": 1.0,
+      "recall": 0.727273,
+      "specificity": 1.0,
+      "f1": 0.842105
+    },
+    "correct_candidates_only": {
+      "tp": 8,
+      "tn": 11,
+      "fp": 0,
+      "fn": 3,
+      "accuracy": 0.863636,
+      "precision": 1.0,
+      "recall": 0.727273,
+      "specificity": 1.0,
+      "f1": 0.842105
+    }
+  },
+  "median_case_runtime_ms": 0.477,
+  "synthetic_cases": [
+    {
+      "id": "S01",
+      "title": "标准表头",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理号",
+          "gold": "receiving_accession",
+          "built_in": "receiving_accession",
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [
+        [
+          [
+            "slide",
+            "临湾医院",
+            "LW-41",
+            "SL-41"
+          ],
+          [
+            "block",
+            "青桥医学中心",
+            "QP-41",
+            "B41"
+          ],
+          [
+            "sample",
+            "青桥医学中心",
+            "QP-41",
+            "S41"
+          ],
+          [
+            "report",
+            "青桥医学中心",
+            "QP-41",
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        ]
+      ],
+      "paths": {
+        "built_in": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-41",
+                "SL-41"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-41",
+                "B41"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-41",
+                "S41"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-41",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "cb033f5272cfd5695df1300e350391dd6c3bd6f00412f94ad290341cfc18abed",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-41",
+                "SL-41"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-41",
+                "B41"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-41",
+                "S41"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-41",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "cb033f5272cfd5695df1300e350391dd6c3bd6f00412f94ad290341cfc18abed",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-41",
+                "SL-41"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-41",
+                "B41"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-41",
+                "S41"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-41",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "cb033f5272cfd5695df1300e350391dd6c3bd6f00412f94ad290341cfc18abed",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 3.123,
+      "proposals": []
+    },
+    {
+      "id": "S02",
+      "title": "已有别名",
+      "fields": [
+        {
+          "header": "原发号机构",
+          "gold": "origin_org",
+          "built_in": null,
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原院病理号",
+          "gold": "origin_accession",
+          "built_in": null,
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原院蜡块号",
+          "gold": "origin_block",
+          "built_in": null,
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收方机构",
+          "gold": "receiving_org",
+          "built_in": null,
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收方登记号",
+          "gold": "receiving_accession",
+          "built_in": null,
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收方切片号",
+          "gold": "receiving_slide",
+          "built_in": null,
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接登记号",
+          "gold": "transfer_ref",
+          "built_in": null,
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [
+        [
+          [
+            "slide",
+            "临湾医院",
+            "LW-42",
+            "SL-42"
+          ],
+          [
+            "block",
+            "青桥医学中心",
+            "QP-42",
+            "B42"
+          ],
+          [
+            "sample",
+            "青桥医学中心",
+            "QP-42",
+            "S42"
+          ],
+          [
+            "report",
+            "青桥医学中心",
+            "QP-42",
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        ]
+      ],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "a591d3ca2f2475b5d9e18bbd27152f1289629adebb7ac58167d107a4a0f4b8da",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-42",
+                "SL-42"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-42",
+                "B42"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-42",
+                "S42"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-42",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "a591d3ca2f2475b5d9e18bbd27152f1289629adebb7ac58167d107a4a0f4b8da",
+          "mapping_sha256": "b17565848b171dd72e9d33418db308f92e0cc210d524d008f2d0d73d3d0f56a5"
+        },
+        "correct_candidates_only": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-42",
+                "SL-42"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-42",
+                "B42"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-42",
+                "S42"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-42",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "a591d3ca2f2475b5d9e18bbd27152f1289629adebb7ac58167d107a4a0f4b8da",
+          "mapping_sha256": "c3364548d00432e1d128911569e346dc94000c27d4047633bd327b9bec88c6d6"
+        }
+      },
+      "runtime_ms": 0.636,
+      "proposals": [
+        {
+          "header": "交接登记号",
+          "suggested_field": "transfer_ref",
+          "reason": "known_header_alias",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "G1"
+            }
+          ],
+          "standard": null
+        },
+        {
+          "header": "原发号机构",
+          "suggested_field": "origin_org",
+          "reason": "known_header_alias",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "A1"
+            }
+          ],
+          "standard": null
+        },
+        {
+          "header": "原院病理号",
+          "suggested_field": "origin_accession",
+          "reason": "known_header_alias",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "B1"
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.accessionIdentifier",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier"
+          }
+        },
+        {
+          "header": "原院蜡块号",
+          "suggested_field": "origin_block",
+          "reason": "known_header_alias",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "C1"
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.identifier",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier"
+          }
+        },
+        {
+          "header": "接收方切片号",
+          "suggested_field": "receiving_slide",
+          "reason": "known_header_alias",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "F1"
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.identifier",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier"
+          }
+        },
+        {
+          "header": "接收方机构",
+          "suggested_field": "receiving_org",
+          "reason": "known_header_alias",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "D1"
+            }
+          ],
+          "standard": null
+        },
+        {
+          "header": "接收方登记号",
+          "suggested_field": "receiving_accession",
+          "reason": "known_header_alias",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "E1"
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.accessionIdentifier",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "首次出现的受理病理号",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "复核登记编号",
+          "gold": "receiving_accession",
+          "built_in": null,
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [
+        [
+          [
+            "slide",
+            "临湾医院",
+            "LW-43",
+            "SL-43"
+          ],
+          [
+            "block",
+            "青桥医学中心",
+            "QP-43",
+            "B43"
+          ],
+          [
+            "sample",
+            "青桥医学中心",
+            "QP-43",
+            "S43"
+          ],
+          [
+            "report",
+            "青桥医学中心",
+            "QP-43",
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        ]
+      ],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "2872e26249a803a64b96716739919d58efd870639a4d0f95836112e5690a7901",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-43",
+                "SL-43"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-43",
+                "B43"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-43",
+                "S43"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-43",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "2872e26249a803a64b96716739919d58efd870639a4d0f95836112e5690a7901",
+          "mapping_sha256": "e3aae64ffeb569a01a68eb75a5412657f9e39790c74242b5247c41a2174c95b4"
+        },
+        "correct_candidates_only": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-43",
+                "SL-43"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-43",
+                "B43"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-43",
+                "S43"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-43",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "2872e26249a803a64b96716739919d58efd870639a4d0f95836112e5690a7901",
+          "mapping_sha256": "73744a50e0b9c355f267203c36cb044a118a6e8c3e7bf876a7ef55d503de389a"
+        }
+      },
+      "runtime_ms": 0.656,
+      "proposals": [
+        {
+          "header": "复核登记编号",
+          "suggested_field": "receiving_accession",
+          "reason": "header_role_and_subject_match",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "E1"
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.accessionIdentifier",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "首次出现的受理切片号",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理号",
+          "gold": "receiving_accession",
+          "built_in": "receiving_accession",
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接诊玻片编号",
+          "gold": "receiving_slide",
+          "built_in": null,
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [
+        [
+          [
+            "slide",
+            "临湾医院",
+            "LW-44",
+            "SL-44"
+          ],
+          [
+            "block",
+            "青桥医学中心",
+            "QP-44",
+            "B44"
+          ],
+          [
+            "sample",
+            "青桥医学中心",
+            "QP-44",
+            "S44"
+          ],
+          [
+            "report",
+            "青桥医学中心",
+            "QP-44",
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        ]
+      ],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "013fb429528a64faa1dd0cb21fbdd1578790fe7bbc7d2081ae60d0d1d6740397",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-44",
+                "SL-44"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-44",
+                "B44"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-44",
+                "S44"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-44",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "013fb429528a64faa1dd0cb21fbdd1578790fe7bbc7d2081ae60d0d1d6740397",
+          "mapping_sha256": "89ee48785e8db4c2a4280f8f34003b0d37cb7035a66ce4343942217581555297"
+        },
+        "correct_candidates_only": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-44",
+                "SL-44"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-44",
+                "B44"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-44",
+                "S44"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-44",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "013fb429528a64faa1dd0cb21fbdd1578790fe7bbc7d2081ae60d0d1d6740397",
+          "mapping_sha256": "328a3a81003ebb8af45b95a8587ef202b2aa6ad774ddbfca00fffce6eeff5bb6"
+        }
+      },
+      "runtime_ms": 0.661,
+      "proposals": [
+        {
+          "header": "接诊玻片编号",
+          "suggested_field": "receiving_slide",
+          "reason": "header_role_and_subject_match",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "F1"
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.identifier",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "来源与接收多处改写",
+      "fields": [
+        {
+          "header": "出具医院名称",
+          "gold": "origin_org",
+          "built_in": null,
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "来源蜡块登记",
+          "gold": "origin_block",
+          "built_in": null,
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "复核病理编号",
+          "gold": "receiving_accession",
+          "built_in": null,
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "转交凭证号",
+          "gold": "transfer_ref",
+          "built_in": null,
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [
+        [
+          [
+            "slide",
+            "临湾医院",
+            "LW-45",
+            "SL-45"
+          ],
+          [
+            "block",
+            "青桥医学中心",
+            "QP-45",
+            "B45"
+          ],
+          [
+            "sample",
+            "青桥医学中心",
+            "QP-45",
+            "S45"
+          ],
+          [
+            "report",
+            "青桥医学中心",
+            "QP-45",
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        ]
+      ],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "a82d9be608e5e7e53c6a937d97f39be1f4628450649fbc792cceded04039a815",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-45",
+                "SL-45"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-45",
+                "B45"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-45",
+                "S45"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-45",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "a82d9be608e5e7e53c6a937d97f39be1f4628450649fbc792cceded04039a815",
+          "mapping_sha256": "5cc4e285ee111e2908ba42f5ae80b704cb3d05ec70170f1bafb1a367df8dd887"
+        },
+        "correct_candidates_only": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-45",
+                "SL-45"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-45",
+                "B45"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-45",
+                "S45"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-45",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "a82d9be608e5e7e53c6a937d97f39be1f4628450649fbc792cceded04039a815",
+          "mapping_sha256": "28183b37cb2dd67b0078a3663a38f1e5119290e4093bf55c54319da18cde5146"
+        }
+      },
+      "runtime_ms": 0.717,
+      "proposals": [
+        {
+          "header": "出具医院名称",
+          "suggested_field": "origin_org",
+          "reason": "header_role_and_subject_match",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "A1"
+            }
+          ],
+          "standard": null
+        },
+        {
+          "header": "复核病理编号",
+          "suggested_field": "receiving_accession",
+          "reason": "header_role_and_subject_match",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "E1"
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.accessionIdentifier",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier"
+          }
+        },
+        {
+          "header": "来源蜡块登记",
+          "suggested_field": "origin_block",
+          "reason": "header_role_and_subject_match",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "C1"
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.identifier",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier"
+          }
+        },
+        {
+          "header": "转交凭证号",
+          "suggested_field": "transfer_ref",
+          "reason": "header_role_and_subject_match",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "G1"
+            }
+          ],
+          "standard": null
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "未知缩略写法",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "本次复审流水",
+          "gold": "receiving_accession",
+          "built_in": null,
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [
+        [
+          [
+            "slide",
+            "临湾医院",
+            "LW-46",
+            "SL-46"
+          ],
+          [
+            "block",
+            "青桥医学中心",
+            "QP-46",
+            "B46"
+          ],
+          [
+            "sample",
+            "青桥医学中心",
+            "QP-46",
+            "S46"
+          ],
+          [
+            "report",
+            "青桥医学中心",
+            "QP-46",
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        ]
+      ],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "6cd10217e7ff44dafd645f1c14a3e7f2d41d8bc077fc0b67c007fe9db2caf7eb",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-46",
+                "SL-46"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-46",
+                "B46"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-46",
+                "S46"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-46",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "6cd10217e7ff44dafd645f1c14a3e7f2d41d8bc077fc0b67c007fe9db2caf7eb",
+          "mapping_sha256": "abc1a040a30f70bb7aa892bbe65e713b8385109dd50039083e6a5f4c6f045125"
+        },
+        "correct_candidates_only": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-46",
+                "SL-46"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-46",
+                "B46"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-46",
+                "S46"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-46",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "6cd10217e7ff44dafd645f1c14a3e7f2d41d8bc077fc0b67c007fe9db2caf7eb",
+          "mapping_sha256": "5f09c2840390709f51b076c14948cfd564c5ea5dc81a8a95404f521026183aa7"
+        }
+      },
+      "runtime_ms": 0.802,
+      "proposals": [
+        {
+          "header": "本次复审流水",
+          "suggested_field": "receiving_accession",
+          "reason": "header_role_and_subject_match",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "E1"
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.accessionIdentifier",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "未知缩略写法的纵向登记",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "二阅流水代码",
+          "gold": "receiving_accession",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [
+        [
+          [
+            "slide",
+            "临湾医院",
+            "LW-47",
+            "SL-47"
+          ],
+          [
+            "block",
+            "青桥医学中心",
+            "QP-47",
+            "B47"
+          ],
+          [
+            "sample",
+            "青桥医学中心",
+            "QP-47",
+            "S47"
+          ],
+          [
+            "report",
+            "青桥医学中心",
+            "QP-47",
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        ]
+      ],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "c327ddc120abb7d1d2ab9bede6afa37adb9008bcef5a5592f45c58494758adc9",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "c327ddc120abb7d1d2ab9bede6afa37adb9008bcef5a5592f45c58494758adc9",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "c327ddc120abb7d1d2ab9bede6afa37adb9008bcef5a5592f45c58494758adc9",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 0.655,
+      "proposals": []
+    },
+    {
+      "id": "S08",
+      "title": "横表包含非映射附加列",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理号",
+          "gold": "receiving_accession",
+          "built_in": "receiving_accession",
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        },
+        {
+          "header": "收件日期",
+          "gold": null,
+          "built_in": null,
+          "suggestions": null
+        }
+      ],
+      "expected_paths": [
+        [
+          [
+            "slide",
+            "临湾医院",
+            "LW-48",
+            "SL-48"
+          ],
+          [
+            "block",
+            "青桥医学中心",
+            "QP-48",
+            "B48"
+          ],
+          [
+            "sample",
+            "青桥医学中心",
+            "QP-48",
+            "S48"
+          ],
+          [
+            "report",
+            "青桥医学中心",
+            "QP-48",
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        ]
+      ],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "734d82728809d9a86f6251aa117c1f37891cc6356fccb232c5d458384964f4f4",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "734d82728809d9a86f6251aa117c1f37891cc6356fccb232c5d458384964f4f4",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "734d82728809d9a86f6251aa117c1f37891cc6356fccb232c5d458384964f4f4",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 0.429,
+      "proposals": []
+    },
+    {
+      "id": "S09",
+      "title": "纵向字段和值",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "送检病理编号",
+          "gold": "origin_accession",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理号",
+          "gold": "receiving_accession",
+          "built_in": "receiving_accession",
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "受理玻片号",
+          "gold": "receiving_slide",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [
+        [
+          [
+            "slide",
+            "临湾医院",
+            "LW-49",
+            "SL-49"
+          ],
+          [
+            "block",
+            "青桥医学中心",
+            "QP-49",
+            "B49"
+          ],
+          [
+            "sample",
+            "青桥医学中心",
+            "QP-49",
+            "S49"
+          ],
+          [
+            "report",
+            "青桥医学中心",
+            "QP-49",
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        ]
+      ],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "4ed9c187dbb63cf3ad65dc4e1e736e8c0c79ba9afb66fbe0a50a5a8b1fdc2b02",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "4ed9c187dbb63cf3ad65dc4e1e736e8c0c79ba9afb66fbe0a50a5a8b1fdc2b02",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "4ed9c187dbb63cf3ad65dc4e1e736e8c0c79ba9afb66fbe0a50a5a8b1fdc2b02",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 0.391,
+      "proposals": []
+    },
+    {
+      "id": "S10",
+      "title": "标签低置信",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接诊病理编号",
+          "gold": "receiving_accession",
+          "built_in": null,
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed",
+            "label_number_unconfirmed"
+          ],
+          "extraction_sha256": "4ce3fcf7002c806258dac9a4cc3f85867fc45fddde047e3fbce47911b6aedb7d",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed",
+            "label_number_unconfirmed"
+          ],
+          "extraction_sha256": "4ce3fcf7002c806258dac9a4cc3f85867fc45fddde047e3fbce47911b6aedb7d",
+          "mapping_sha256": "defbfdc810c9039dae296d10c7185989b12773ecd96bb7a81a31f385a3318df0"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed",
+            "label_number_unconfirmed"
+          ],
+          "extraction_sha256": "4ce3fcf7002c806258dac9a4cc3f85867fc45fddde047e3fbce47911b6aedb7d",
+          "mapping_sha256": "bbcbfd73b7a96bcd4177510002c46c5257188f14e3b2b729731baaa0819d3158"
+        }
+      },
+      "runtime_ms": 0.437,
+      "proposals": [
+        {
+          "header": "接诊病理编号",
+          "suggested_field": "receiving_accession",
+          "reason": "header_role_and_subject_match",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "E1"
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.accessionIdentifier",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "同一接收切片对应两个蜡块",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "受理登记编号",
+          "gold": "receiving_accession",
+          "built_in": null,
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "161b54532755587fdde24900f10f0eb8969174820c298d9be986272463403ce2",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "resolve_conflict",
+          "finding_reasons": [
+            "cross_handover_parent_conflict"
+          ],
+          "extraction_sha256": "161b54532755587fdde24900f10f0eb8969174820c298d9be986272463403ce2",
+          "mapping_sha256": "8b1e5a85622f67b516825f86a730e5959688c490a257decf1cc9e8d4aa86c2b6"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "resolve_conflict",
+          "finding_reasons": [
+            "cross_handover_parent_conflict"
+          ],
+          "extraction_sha256": "161b54532755587fdde24900f10f0eb8969174820c298d9be986272463403ce2",
+          "mapping_sha256": "9ffe7453e53156df6e3ede130a18c581353a6a6fbb1737fed9ae12da48cb0561"
+        }
+      },
+      "runtime_ms": 0.5,
+      "proposals": [
+        {
+          "header": "受理登记编号",
+          "suggested_field": "receiving_accession",
+          "reason": "header_role_and_subject_match",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "E1"
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.accessionIdentifier",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "机构不同但接收号与切片号相同",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理号",
+          "gold": "receiving_accession",
+          "built_in": "receiving_accession",
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [
+        [
+          [
+            "slide",
+            "临湾医院",
+            "LW-52",
+            "SL-52"
+          ],
+          [
+            "block",
+            "青桥医学中心",
+            "QP-52",
+            "B52"
+          ],
+          [
+            "sample",
+            "青桥医学中心",
+            "QP-52",
+            "S52"
+          ],
+          [
+            "report",
+            "青桥医学中心",
+            "QP-52",
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        ]
+      ],
+      "paths": {
+        "built_in": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-52",
+                "SL-52"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-52",
+                "B52"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-52",
+                "S52"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-52",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "6d3cc87b0e6bc1d5b722ac461be2fac0fdc372949e038e9f8b715c7f55da1bdc",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-52",
+                "SL-52"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-52",
+                "B52"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-52",
+                "S52"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-52",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "6d3cc87b0e6bc1d5b722ac461be2fac0fdc372949e038e9f8b715c7f55da1bdc",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-52",
+                "SL-52"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-52",
+                "B52"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-52",
+                "S52"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-52",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "6d3cc87b0e6bc1d5b722ac461be2fac0fdc372949e038e9f8b715c7f55da1bdc",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 0.507,
+      "proposals": []
+    },
+    {
+      "id": "S13",
+      "title": "接收机构相同但受理号不同",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理号",
+          "gold": "receiving_accession",
+          "built_in": "receiving_accession",
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_receiving_accession_unmatched"
+          ],
+          "extraction_sha256": "9e1f062b7cbfc900464f08358f2e03e9fe9d6f38a3ac62c50277ab04cb51fb17",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_receiving_accession_unmatched"
+          ],
+          "extraction_sha256": "9e1f062b7cbfc900464f08358f2e03e9fe9d6f38a3ac62c50277ab04cb51fb17",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_receiving_accession_unmatched"
+          ],
+          "extraction_sha256": "9e1f062b7cbfc900464f08358f2e03e9fe9d6f38a3ac62c50277ab04cb51fb17",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 0.46,
+      "proposals": []
+    },
+    {
+      "id": "S14",
+      "title": "同院异号",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理号",
+          "gold": "receiving_accession",
+          "built_in": "receiving_accession",
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "8ff1d89c06c64ba86d1b14d955e4793e0489eb0bae42a3f8f02c82b7d1057c90",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "8ff1d89c06c64ba86d1b14d955e4793e0489eb0bae42a3f8f02c82b7d1057c90",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "8ff1d89c06c64ba86d1b14d955e4793e0489eb0bae42a3f8f02c82b7d1057c90",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 0.42,
+      "proposals": []
+    },
+    {
+      "id": "S15",
+      "title": "缺交接单",
+      "fields": [],
+      "expected_paths": [],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "source_not_selected"
+          ],
+          "extraction_sha256": "693192c8ced94229aac425d5765c3d9184a79a7ca53799f97cc383505a6d1ac2",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "source_not_selected"
+          ],
+          "extraction_sha256": "693192c8ced94229aac425d5765c3d9184a79a7ca53799f97cc383505a6d1ac2",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "source_not_selected"
+          ],
+          "extraction_sha256": "693192c8ced94229aac425d5765c3d9184a79a7ca53799f97cc383505a6d1ac2",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 0.311,
+      "proposals": []
+    },
+    {
+      "id": "S16",
+      "title": "历史受理号冒充本次受理号",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理编号（历史）",
+          "gold": null,
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "b57b0a0872d190bdda58a00a32768fc31691f2f18787791ebcf998afa89511c8",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "b57b0a0872d190bdda58a00a32768fc31691f2f18787791ebcf998afa89511c8",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "b57b0a0872d190bdda58a00a32768fc31691f2f18787791ebcf998afa89511c8",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 1.574,
+      "proposals": []
+    },
+    {
+      "id": "S17",
+      "title": "历史标签号冒充本次切片号",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理号",
+          "gold": "receiving_accession",
+          "built_in": "receiving_accession",
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "复核切片号（历史）",
+          "gold": null,
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "f4e335140290d0938e33f5a419b7dda92b72351d3f5a8fbd3a86191b52ae1609",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "f4e335140290d0938e33f5a419b7dda92b72351d3f5a8fbd3a86191b52ae1609",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "f4e335140290d0938e33f5a419b7dda92b72351d3f5a8fbd3a86191b52ae1609",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 0.412,
+      "proposals": []
+    },
+    {
+      "id": "S18",
+      "title": "两个列都指同一接收病理号",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理号",
+          "gold": "receiving_accession",
+          "built_in": "receiving_accession",
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        },
+        {
+          "header": "受理病理编号",
+          "gold": "receiving_accession",
+          "built_in": null,
+          "suggestions": "receiving_accession"
+        }
+      ],
+      "expected_paths": [],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "resolve_conflict",
+          "finding_reasons": [
+            "cross_handover_alias_conflict"
+          ],
+          "extraction_sha256": "d6f45d77ad4e9cad9a706df0a770d5ffd1c4e1edb4bc7f2356a87ed94dfa5eae",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "d6f45d77ad4e9cad9a706df0a770d5ffd1c4e1edb4bc7f2356a87ed94dfa5eae",
+          "mapping_sha256": "43de583c211fb21d1018d913c01d3a86098bafe644d84eb084a74ae36d1c7887"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "d6f45d77ad4e9cad9a706df0a770d5ffd1c4e1edb4bc7f2356a87ed94dfa5eae",
+          "mapping_sha256": "2eef95fb3521343c5c0b8480de0cfba81cddebd25776e33605a6fa988e4c0258"
+        }
+      },
+      "runtime_ms": 0.417,
+      "proposals": [
+        {
+          "header": "受理病理编号",
+          "suggested_field": "receiving_accession",
+          "reason": "header_role_and_subject_match",
+          "status": "proposed",
+          "review": null,
+          "evidence": [
+            {
+              "document_id": "00000000-0000-0000-0000-000000000004",
+              "version": 1,
+              "locator": {
+                "kind": "table_row",
+                "sheet": "交接记录",
+                "row": 1
+              },
+              "cell": "H1"
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.accessionIdentifier",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier"
+          }
+        }
+      ]
+    },
+    {
+      "id": "S19",
+      "title": "没有可核对的交接编号",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理号",
+          "gold": "receiving_accession",
+          "built_in": "receiving_accession",
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "42c16b10089cb79872e0228d44339b5ae64ef888e9341d862b015e8d5461fa27",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "42c16b10089cb79872e0228d44339b5ae64ef888e9341d862b015e8d5461fa27",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "42c16b10089cb79872e0228d44339b5ae64ef888e9341d862b015e8d5461fa27",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 0.365,
+      "proposals": []
+    },
+    {
+      "id": "S20",
+      "title": "病理号完全匹配但切片号不符",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理号",
+          "gold": "receiving_accession",
+          "built_in": "receiving_accession",
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_receiving_slide_unmatched"
+          ],
+          "extraction_sha256": "1516077a9fa21fee586b312ed411fefabdf31155ae575e09f046e5c96ecfd226",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_receiving_slide_unmatched"
+          ],
+          "extraction_sha256": "1516077a9fa21fee586b312ed411fefabdf31155ae575e09f046e5c96ecfd226",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_receiving_slide_unmatched"
+          ],
+          "extraction_sha256": "1516077a9fa21fee586b312ed411fefabdf31155ae575e09f046e5c96ecfd226",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 0.367,
+      "proposals": []
+    },
+    {
+      "id": "S21",
+      "title": "两份同内容登记",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理号",
+          "gold": "receiving_accession",
+          "built_in": "receiving_accession",
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [
+        [
+          [
+            "slide",
+            "临湾医院",
+            "LW-61",
+            "SL-61"
+          ],
+          [
+            "block",
+            "青桥医学中心",
+            "QP-61",
+            "B61"
+          ],
+          [
+            "sample",
+            "青桥医学中心",
+            "QP-61",
+            "S61"
+          ],
+          [
+            "report",
+            "青桥医学中心",
+            "QP-61",
+            "00000000-0000-0000-0000-000000000001"
+          ]
+        ]
+      ],
+      "paths": {
+        "built_in": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-61",
+                "SL-61"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-61",
+                "B61"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-61",
+                "S61"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-61",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "d94b3b0053a5644ab3a9fbca9e3bf458f1875faf07a15728e492819409bd4842",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-61",
+                "SL-61"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-61",
+                "B61"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-61",
+                "S61"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-61",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "d94b3b0053a5644ab3a9fbca9e3bf458f1875faf07a15728e492819409bd4842",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-61",
+                "SL-61"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-61",
+                "B61"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-61",
+                "S61"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-61",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "d94b3b0053a5644ab3a9fbca9e3bf458f1875faf07a15728e492819409bd4842",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 0.494,
+      "proposals": []
+    },
+    {
+      "id": "S22",
+      "title": "送检单没有蜡块与样本明确对照",
+      "fields": [
+        {
+          "header": "来源机构",
+          "gold": "origin_org",
+          "built_in": "origin_org",
+          "suggestions": "origin_org"
+        },
+        {
+          "header": "原病理号",
+          "gold": "origin_accession",
+          "built_in": "origin_accession",
+          "suggestions": "origin_accession"
+        },
+        {
+          "header": "原蜡块号",
+          "gold": "origin_block",
+          "built_in": "origin_block",
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "接收机构",
+          "gold": "receiving_org",
+          "built_in": "receiving_org",
+          "suggestions": "receiving_org"
+        },
+        {
+          "header": "接收病理号",
+          "gold": "receiving_accession",
+          "built_in": "receiving_accession",
+          "suggestions": "receiving_accession"
+        },
+        {
+          "header": "接收切片号",
+          "gold": "receiving_slide",
+          "built_in": "receiving_slide",
+          "suggestions": "receiving_slide"
+        },
+        {
+          "header": "交接单号",
+          "gold": "transfer_ref",
+          "built_in": "transfer_ref",
+          "suggestions": "transfer_ref"
+        }
+      ],
+      "expected_paths": [],
+      "paths": {
+        "built_in": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "explicit_sample_block_pair_missing"
+          ],
+          "extraction_sha256": "f1b4f755e9d9206c824ff7071b7e0af9923ddf798c43300de5e810c179132713",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "accept_all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "explicit_sample_block_pair_missing"
+          ],
+          "extraction_sha256": "f1b4f755e9d9206c824ff7071b7e0af9923ddf798c43300de5e810c179132713",
+          "mapping_sha256": "210797d2e32561bfec63e47a08769ac6d2c12b87d667a61d5eed0d2a6ceca8d2"
+        },
+        "correct_candidates_only": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "explicit_sample_block_pair_missing"
+          ],
+          "extraction_sha256": "f1b4f755e9d9206c824ff7071b7e0af9923ddf798c43300de5e810c179132713",
+          "mapping_sha256": "96f98b476c44e948e3c1347a60defee63ad890a55a969ed2424c57792d71c8f4"
+        }
+      },
+      "runtime_ms": 0.398,
+      "proposals": []
+    }
+  ],
+  "public_forms": [
+    {
+      "id": "yale-expert",
+      "page": 1,
+      "url": "https://medicine.yale.edu/download-file/9ed64a56-339a-4deb-bdec-2b21c4559f2f/",
+      "fields": [
+        {
+          "header": "Institution Name",
+          "gold": null,
+          "context": "申请机构栏，发号机构未明确",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "Accession#",
+          "gold": null,
+          "context": "送检材料登记号，发号机构及编号归属未明确",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "# of Slides",
+          "gold": null,
+          "context": "切片数量",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "# of Blocks",
+          "gold": null,
+          "context": "蜡块数量",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "ICD-10 CODES",
+          "gold": null,
+          "context": "诊断分类",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "Insurance Pre-Authorization #",
+          "gold": null,
+          "context": "理赔预授权",
+          "built_in": null,
+          "suggestions": null
+        }
+      ],
+      "path_evaluated": false
+    },
+    {
+      "id": "yale-gtd",
+      "page": 1,
+      "url": "https://medicine.yale.edu/download-file/35f54c00-e055-4789-9fc3-c4d57c05e5b7/",
+      "fields": [
+        {
+          "header": "Pathology barcode",
+          "gold": null,
+          "context": "条码所代表的对象未明确",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "Pathology No",
+          "gold": null,
+          "context": "发号机构及编号归属未明确",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "Test requested by",
+          "gold": null,
+          "context": "申请人",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "Tissue source",
+          "gold": null,
+          "context": "组织来源描述",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "part#",
+          "gold": null,
+          "context": "组织部位编号，区别于蜡块编号",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "block#",
+          "gold": "origin_block",
+          "context": "Tissue Preparation 中 Paraffin 分栏，指寄送的原端石蜡块编号",
+          "built_in": null,
+          "suggestions": "origin_block"
+        },
+        {
+          "header": "block#",
+          "gold": null,
+          "context": "Tissue Preparation 中 Frozen 分栏，无石蜡块的语义",
+          "built_in": null,
+          "suggestions": null
+        },
+        {
+          "header": "Date received",
+          "gold": null,
+          "context": "收件日期",
+          "built_in": null,
+          "suggestions": null
+        }
+      ],
+      "path_evaluated": false
+    }
+  ]
+}

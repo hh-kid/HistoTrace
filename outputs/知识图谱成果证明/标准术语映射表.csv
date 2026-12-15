@@ -1,0 +1,28 @@
+﻿category,local_concept,local_meaning,fhir_resource,fhir_element,mapping_type,status,source
+节点,切片 Slide,接收侧病理切片标签所标识的切片,Specimen,Specimen.identifier,语义对齐,映射,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier
+节点,蜡块 Block,原院石蜡包埋组织块,Specimen,Specimen.identifier,语义对齐,映射,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier
+节点,样本 Sample,原院送检/采集的组织样本,Specimen,Specimen.identifier,语义对齐,映射,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier
+节点,病理报告 Report,记录病理结论并引用样本的诊断报告,DiagnosticReport,DiagnosticReport,资源类型映射,映射,https://hl7.org/fhir/R4/diagnosticreport.html
+关系,slide_from_block 切片来源于蜡块,切片可追溯至制片所用原院蜡块,Specimen,Specimen.parent,关系语义映射,映射,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.parent
+关系,block_from_sample 蜡块来源于样本,蜡块属于原院样本的派生组织材料,Specimen,Specimen.parent,关系语义映射,映射,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.parent
+关系,report_based_on_sample 报告依据样本,病理报告记录所依据的样本,DiagnosticReport,DiagnosticReport.specimen,关系语义映射,映射,https://hl7.org/fhir/R4/diagnosticreport-definitions.html#DiagnosticReport.specimen
+字段,origin_accession / receiving_accession,发号机构命名空间内的病理受理号,Specimen,Specimen.accessionIdentifier,字段语义映射,映射,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier
+字段,origin_block / receiving_slide,来源机构作用域内的蜡块/切片标识,Specimen,Specimen.identifier,字段语义映射,映射,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier
+约束,issuing_org + scope + identifier,编号在发号机构和受理号作用域内唯一解释,Specimen.identifier,Identifier.system + Identifier.value,实现约束,本地约束，FHIR 无单字段等价物,https://hl7.org/fhir/R4/datatypes.html#Identifier
+约束,transfer_ref 交接凭证号,证明跨机构移交关系的业务凭证,无直接等价核心元素,扩展/业务来源证据,不强行映射,保持本地证据字段,https://hl7.org/fhir/R4/extensibility.html
+内置表头,来源机构,映射至本地字段 `origin_org`，编号仍按出具机构及范围解释,FHIR Identifier,FHIR Identifier.system / assigning organization context,已发布精确别名,当前本地映射词表,https://hl7.org/fhir/R4/datatypes.html#Identifier
+内置表头,送检机构,映射至本地字段 `origin_org`，编号仍按出具机构及范围解释,FHIR Identifier,FHIR Identifier.system / assigning organization context,已发布精确别名,当前本地映射词表,https://hl7.org/fhir/R4/datatypes.html#Identifier
+内置表头,原机构,映射至本地字段 `origin_org`，编号仍按出具机构及范围解释,FHIR Identifier,FHIR Identifier.system / assigning organization context,已发布精确别名,当前本地映射词表,https://hl7.org/fhir/R4/datatypes.html#Identifier
+内置表头,原病理号,映射至本地字段 `origin_accession`，编号仍按出具机构及范围解释,FHIR Specimen,Specimen.accessionIdentifier,已发布精确别名,当前本地映射词表,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier
+内置表头,接收病理号,映射至本地字段 `receiving_accession`，编号仍按出具机构及范围解释,FHIR Specimen,Specimen.accessionIdentifier,已发布精确别名,当前本地映射词表,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier
+内置表头,原蜡块号,映射至本地字段 `origin_block`，编号仍按出具机构及范围解释,FHIR Specimen,Specimen.identifier,已发布精确别名,当前本地映射词表,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier
+内置表头,原蜡块编号,映射至本地字段 `origin_block`，编号仍按出具机构及范围解释,FHIR Specimen,Specimen.identifier,已发布精确别名,当前本地映射词表,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier
+内置表头,接收切片号,映射至本地字段 `receiving_slide`，编号仍按出具机构及范围解释,FHIR Specimen,Specimen.identifier,已发布精确别名,当前本地映射词表,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier
+内置表头,接收切片,映射至本地字段 `receiving_slide`，编号仍按出具机构及范围解释,FHIR Specimen,Specimen.identifier,已发布精确别名,当前本地映射词表,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier
+扩展表头,原发号机构,映射至本地字段 `origin_org`，编号仍按出具机构及范围解释,FHIR Identifier,FHIR Identifier.system / assigning organization context,候选/审核别名,须经审核发布后才可使用,https://hl7.org/fhir/R4/datatypes.html#Identifier
+扩展表头,原院病理号,映射至本地字段 `origin_accession`，编号仍按出具机构及范围解释,FHIR Specimen,Specimen.accessionIdentifier,候选/审核别名,须经审核发布后才可使用,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier
+扩展表头,原院蜡块号,映射至本地字段 `origin_block`，编号仍按出具机构及范围解释,FHIR Specimen,Specimen.identifier,候选/审核别名,须经审核发布后才可使用,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier
+扩展表头,接收方机构,映射至本地字段 `receiving_org`，编号仍按出具机构及范围解释,FHIR Identifier,FHIR Identifier.system / assigning organization context,候选/审核别名,须经审核发布后才可使用,https://hl7.org/fhir/R4/datatypes.html#Identifier
+扩展表头,接收方登记号,映射至本地字段 `receiving_accession`，编号仍按出具机构及范围解释,FHIR Specimen,Specimen.accessionIdentifier,候选/审核别名,须经审核发布后才可使用,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.accessionIdentifier
+扩展表头,接收方切片号,映射至本地字段 `receiving_slide`，编号仍按出具机构及范围解释,FHIR Specimen,Specimen.identifier,候选/审核别名,须经审核发布后才可使用,https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.identifier
+扩展表头,交接登记号,映射至本地字段 `transfer_ref`，编号仍按出具机构及范围解释,Local provenance field,No direct core-element mapping,候选/审核别名,须经审核发布后才可使用,https://hl7.org/fhir/R4/extensibility.html

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.env
+.local-postgres/
+.local-mail/
+.local-case-documents/
+.local-mcp/

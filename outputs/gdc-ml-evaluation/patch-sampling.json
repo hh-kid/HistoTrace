@@ -1,0 +1,182 @@
+[
+  {
+    "id": "T01",
+    "path": "T01.png",
+    "gold_class": "tissue",
+    "origin_level0": [
+      1280,
+      1099
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "annotator": "single_rater_visual_review"
+  },
+  {
+    "id": "T02",
+    "path": "T02.png",
+    "gold_class": "tissue",
+    "origin_level0": [
+      2184,
+      2455
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "annotator": "single_rater_visual_review"
+  },
+  {
+    "id": "T03",
+    "path": "T03.png",
+    "gold_class": "tissue",
+    "origin_level0": [
+      2455,
+      4262
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "annotator": "single_rater_visual_review"
+  },
+  {
+    "id": "T04",
+    "path": "T04.png",
+    "gold_class": "tissue",
+    "origin_level0": [
+      1551,
+      6069
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "annotator": "single_rater_visual_review"
+  },
+  {
+    "id": "T05",
+    "path": "T05.png",
+    "gold_class": "tissue",
+    "origin_level0": [
+      828,
+      7425
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "annotator": "single_rater_visual_review"
+  },
+  {
+    "id": "E01",
+    "path": "E01.png",
+    "gold_class": "tissue",
+    "origin_level0": [
+      4172,
+      3358
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "annotator": "single_rater_visual_review"
+  },
+  {
+    "id": "E02",
+    "path": "E02.png",
+    "gold_class": "tissue",
+    "origin_level0": [
+      3358,
+      7515
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "annotator": "single_rater_visual_review"
+  },
+  {
+    "id": "B01",
+    "path": "B01.png",
+    "gold_class": "blank",
+    "origin_level0": [
+      5166,
+      1099
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "annotator": "single_rater_visual_review"
+  },
+  {
+    "id": "B02",
+    "path": "B02.png",
+    "gold_class": "tissue",
+    "origin_level0": [
+      5166,
+      4262
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "annotator": "single_rater_visual_review"
+  },
+  {
+    "id": "B03",
+    "path": "B03.png",
+    "gold_class": "blank",
+    "origin_level0": [
+      5166,
+      7425
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "annotator": "single_rater_visual_review"
+  },
+  {
+    "id": "B04",
+    "path": "B04.png",
+    "gold_class": "tissue",
+    "origin_level0": [
+      0,
+      0
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "annotator": "single_rater_visual_review"
+  },
+  {
+    "id": "B05",
+    "path": "B05.png",
+    "gold_class": "tissue",
+    "origin_level0": [
+      5488,
+      4262
+    ],
+    "size": [
+      512,
+      512
+    ],
+    "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "annotator": "single_rater_visual_review"
+  }
+]

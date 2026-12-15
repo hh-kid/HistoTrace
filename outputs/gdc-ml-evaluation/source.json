@@ -1,0 +1,11 @@
+{
+  "source": "NCI Genomic Data Commons",
+  "file_id": "1089d7ed-2b5c-47bb-9b84-d14df9f3ec05",
+  "file_name": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+  "access": "open",
+  "data_type": "Slide Image",
+  "bytes": 19661281,
+  "md5sum": "ceb511769c86f36af783731c1e4038b4",
+  "local_path": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+  "url": "https://api.gdc.cancer.gov/data/1089d7ed-2b5c-47bb-9b84-d14df9f3ec05"
+}

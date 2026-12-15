@@ -1,0 +1,22 @@
+{
+  "width": 6000,
+  "height": 9253,
+  "level_dimensions": [
+    [
+      6000,
+      9253
+    ],
+    [
+      1500,
+      2313
+    ]
+  ],
+  "thumbnail": [
+    664,
+    1024
+  ],
+  "objective_power": "20",
+  "associated_images": [
+    "thumbnail"
+  ]
+}

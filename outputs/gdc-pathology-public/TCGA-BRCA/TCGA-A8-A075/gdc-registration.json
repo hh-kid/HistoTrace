@@ -1,0 +1,187 @@
+{
+  "case_id": "7861a5f2-8910-4bcb-9c34-f79c5acd6e21",
+  "case_submitter_id": "TCGA-A8-A075",
+  "relations": [
+    {
+      "source_entity": {
+        "type": "report_file",
+        "id": "f2e0ac02-43fb-4bc3-874e-f00e41ffe79f",
+        "submitter_id": "TCGA-A8-A075.6643B290-5D7A-4649-B57D-47A5BA4E8D31.PDF"
+      },
+      "target_entity": {
+        "type": "case",
+        "id": "7861a5f2-8910-4bcb-9c34-f79c5acd6e21",
+        "submitter_id": "TCGA-A8-A075"
+      },
+      "relation_type": "report_registered_to_case",
+      "evidence_source": "gdc_registration",
+      "evidence_reference": "files.cases.case_id=7861a5f2-8910-4bcb-9c34-f79c5acd6e21",
+      "verification_status": "verified",
+      "note": null
+    },
+    {
+      "source_entity": {
+        "type": "report_file",
+        "id": "f2e0ac02-43fb-4bc3-874e-f00e41ffe79f",
+        "submitter_id": "TCGA-A8-A075.6643B290-5D7A-4649-B57D-47A5BA4E8D31.PDF"
+      },
+      "target_entity": {
+        "type": "sample",
+        "id": "d3263082-946d-4420-8a63-8d67eeee09c5",
+        "submitter_id": "TCGA-A8-A075-01A"
+      },
+      "relation_type": "report_associated_with_sample",
+      "evidence_source": "gdc_registration",
+      "evidence_reference": "files.associated_entities[entity_type=sample]",
+      "verification_status": "verified",
+      "note": null
+    },
+    {
+      "source_entity": {
+        "type": "sample",
+        "id": "d3263082-946d-4420-8a63-8d67eeee09c5",
+        "submitter_id": "TCGA-A8-A075-01A"
+      },
+      "target_entity": {
+        "type": "report_file",
+        "id": "f2e0ac02-43fb-4bc3-874e-f00e41ffe79f",
+        "submitter_id": "TCGA-A8-A075.6643B290-5D7A-4649-B57D-47A5BA4E8D31.PDF"
+      },
+      "relation_type": "sample_pathology_report_uuid_matches_filename",
+      "evidence_source": "gdc_registration",
+      "evidence_reference": "samples.pathology_report_uuid=6643B290-5D7A-4649-B57D-47A5BA4E8D31; filename_token=6643B290-5D7A-4649-B57D-47A5BA4E8D31; equals_file_id=False",
+      "verification_status": "verified",
+      "note": "pathology_report_uuid is the token in the PDF file name. It is not the GDC file UUID."
+    },
+    {
+      "source_entity": {
+        "type": "sample",
+        "id": "d3263082-946d-4420-8a63-8d67eeee09c5",
+        "submitter_id": "TCGA-A8-A075-01A"
+      },
+      "target_entity": {
+        "type": "gdc_portion",
+        "id": "72523dd7-bf1d-4e45-9016-7f0994e2ea71",
+        "submitter_id": "TCGA-A8-A075-01A-11"
+      },
+      "relation_type": "sample_has_gdc_portion",
+      "evidence_source": "gdc_registration",
+      "evidence_reference": "cases.samples.portions",
+      "verification_status": "verified",
+      "note": "A GDC portion is a biospecimen registration record, not a hospital wax-block id."
+    },
+    {
+      "source_entity": {
+        "type": "gdc_portion",
+        "id": "72523dd7-bf1d-4e45-9016-7f0994e2ea71",
+        "submitter_id": "TCGA-A8-A075-01A-11"
+      },
+      "target_entity": {
+        "type": "gdc_slide",
+        "id": "3658536c-c029-4685-979f-11e914e53e4e",
+        "submitter_id": "TCGA-A8-A075-01A-01-TS1"
+      },
+      "relation_type": "gdc_portion_has_slide",
+      "evidence_source": "gdc_registration",
+      "evidence_reference": "cases.samples.portions.slides",
+      "verification_status": "conflict",
+      "note": "The API nests this slide under the portion, but the slide barcode portion token 01 does not match the portion submitter token 11."
+    },
+    {
+      "source_entity": {
+        "type": "gdc_portion",
+        "id": "72523dd7-bf1d-4e45-9016-7f0994e2ea71",
+        "submitter_id": "TCGA-A8-A075-01A-11"
+      },
+      "target_entity": {
+        "type": "gdc_slide",
+        "id": "f15749fb-e5fd-4124-ad85-eec12751816b",
+        "submitter_id": "TCGA-A8-A075-01A-01-BS1"
+      },
+      "relation_type": "gdc_portion_has_slide",
+      "evidence_source": "gdc_registration",
+      "evidence_reference": "cases.samples.portions.slides",
+      "verification_status": "conflict",
+      "note": "The API nests this slide under the portion, but the slide barcode portion token 01 does not match the portion submitter token 11."
+    },
+    {
+      "source_entity": {
+        "type": "sample",
+        "id": "d3263082-946d-4420-8a63-8d67eeee09c5",
+        "submitter_id": "TCGA-A8-A075-01A"
+      },
+      "target_entity": {
+        "type": "gdc_portion",
+        "id": "7d66b22c-4d79-4479-90de-91cd7ede9085",
+        "submitter_id": "TCGA-A8-A075-01A-21"
+      },
+      "relation_type": "sample_has_gdc_portion",
+      "evidence_source": "gdc_registration",
+      "evidence_reference": "cases.samples.portions",
+      "verification_status": "verified",
+      "note": "A GDC portion is a biospecimen registration record, not a hospital wax-block id."
+    },
+    {
+      "source_entity": {
+        "type": "sample",
+        "id": "d3263082-946d-4420-8a63-8d67eeee09c5",
+        "submitter_id": "TCGA-A8-A075-01A"
+      },
+      "target_entity": {
+        "type": "gdc_portion",
+        "id": "a84864ab-5eba-4a64-aa65-883deca0c967",
+        "submitter_id": "TCGA-A8-A075-01A-21-A13A-20"
+      },
+      "relation_type": "sample_has_gdc_portion",
+      "evidence_source": "gdc_registration",
+      "evidence_reference": "cases.samples.portions",
+      "verification_status": "verified",
+      "note": "A GDC portion is a biospecimen registration record, not a hospital wax-block id."
+    },
+    {
+      "source_entity": {
+        "type": "gdc_slide",
+        "id": "3658536c-c029-4685-979f-11e914e53e4e",
+        "submitter_id": "TCGA-A8-A075-01A-01-TS1"
+      },
+      "target_entity": {
+        "type": "slide_image_file",
+        "id": "11d76e44-5803-42fb-ad97-837681b8e6ae",
+        "submitter_id": "TCGA-A8-A075-01A-01-TS1.3658536c-c029-4685-979f-11e914e53e4e.svs"
+      },
+      "relation_type": "gdc_slide_has_image_file",
+      "evidence_source": "gdc_registration",
+      "evidence_reference": "slide_image.associated_entities.entity_submitter_id matches biospecimen slide submitter_id",
+      "verification_status": "verified",
+      "note": null
+    },
+    {
+      "source_entity": {
+        "type": "report_file",
+        "id": "f2e0ac02-43fb-4bc3-874e-f00e41ffe79f",
+        "submitter_id": "TCGA-A8-A075.6643B290-5D7A-4649-B57D-47A5BA4E8D31.PDF"
+      },
+      "target_entity": {
+        "type": "slide_image_file",
+        "id": "11d76e44-5803-42fb-ad97-837681b8e6ae",
+        "submitter_id": "TCGA-A8-A075-01A-01-TS1.3658536c-c029-4685-979f-11e914e53e4e.svs"
+      },
+      "relation_type": "report_to_slide_via_shared_sample",
+      "evidence_source": "gdc_registration",
+      "evidence_reference": "shared sample submitter_id TCGA-A8-A075-01A",
+      "verification_status": "unconfirmed",
+      "note": "Same GDC sample has both the report file and this slide file. That does not show the report text naming this slide, and it is not a wax-block or cross-hospital link."
+    }
+  ],
+  "association_summary": {
+    "case_level": "verified",
+    "sample_level": "verified",
+    "portion_level": "conflict",
+    "slide_level": "verified",
+    "report_text_to_specific_slide": "unconfirmed",
+    "cross_hospital_transfer": "not_present_in_gdc",
+    "hospital_wax_block": "not_present_in_gdc"
+  },
+  "warnings": [],
+  "error": null
+}

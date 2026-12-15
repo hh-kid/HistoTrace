@@ -1,0 +1,89 @@
+[
+  {
+    "id": "Q01",
+    "query": "甲院乙院撞号了，怎样区分是谁发的号？",
+    "relevant": [
+      "FHIR-ISSUER",
+      "DICOM-ID"
+    ]
+  },
+  {
+    "id": "Q02",
+    "query": "化验室收件给的受理流水号与标本号是不是一个？",
+    "relevant": [
+      "FHIR-ACCESSION"
+    ]
+  },
+  {
+    "id": "Q03",
+    "query": "一片玻片对应两个不同蜡块，应该核对哪个来源关系？",
+    "relevant": [
+      "FHIR-PARENT",
+      "YALE-PREPARATION"
+    ]
+  },
+  {
+    "id": "Q04",
+    "query": "怎么表达一张病理诊断报告所依据的组织标本？",
+    "relevant": [
+      "FHIR-REPORT"
+    ]
+  },
+  {
+    "id": "Q05",
+    "query": "容器的编号和数字图像中被摄标本编号有什么区别？",
+    "relevant": [
+      "DICOM-ID"
+    ]
+  },
+  {
+    "id": "Q06",
+    "query": "扫描出来的全视野切片怎么看有没有可见标签？",
+    "relevant": [
+      "DICOM-LABEL"
+    ]
+  },
+  {
+    "id": "Q07",
+    "query": "申请外院会诊的表格上 # of Slides 和 # of Blocks 分别填什么？",
+    "relevant": [
+      "YALE-CONSULT"
+    ]
+  },
+  {
+    "id": "Q08",
+    "query": "冰冻和石蜡两栏都有 block#，抽取时如何区分？",
+    "relevant": [
+      "YALE-PREPARATION"
+    ]
+  },
+  {
+    "id": "Q09",
+    "query": "两院送来的切片只有数量，没有逐片编号，我还缺什么？",
+    "relevant": [
+      "YALE-CONSULT",
+      "FHIR-ISSUER"
+    ]
+  },
+  {
+    "id": "Q10",
+    "query": "组织切片标签很模糊，OCR 读数不可靠，如何核验？",
+    "relevant": [
+      "DICOM-LABEL"
+    ]
+  },
+  {
+    "id": "Q11",
+    "query": "Refer to the source specimen after sample extraction or processing.",
+    "relevant": [
+      "FHIR-PARENT"
+    ]
+  },
+  {
+    "id": "Q12",
+    "query": "Details on the specimens a DiagnosticReport is based on.",
+    "relevant": [
+      "FHIR-REPORT"
+    ]
+  }
+]

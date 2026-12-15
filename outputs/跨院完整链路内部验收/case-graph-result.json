@@ -1,0 +1,1041 @@
+{
+  "purpose": "internal_acceptance",
+  "data_provenance": "synthetic",
+  "physical_transfer_test_data": true,
+  "verified_original_views": [
+    "label",
+    "requisition",
+    "report",
+    "handover"
+  ],
+  "result": {
+    "issue_id": "c3e53537-7791-4bdc-b463-b8e1d884bf5d",
+    "status": "confirmed",
+    "evidence_sha256": "13564710cd5c564dcd4071df0bed40ba459cf13b1c4765bece70a92aea7c6779",
+    "recheck_reason": null,
+    "baseline": {
+      "sources": [
+        {
+          "role": "label",
+          "version": 1,
+          "document_id": "57ceeeef-2be1-41ba-a799-9568fb037a7e"
+        },
+        {
+          "role": "report",
+          "version": 1,
+          "document_id": "4356103c-f35e-4c55-8a3f-e1fb1f0f6d6b"
+        },
+        {
+          "role": "requisition",
+          "version": 1,
+          "document_id": "8a3db12b-fe97-4762-873a-5cd16b761cdf"
+        }
+      ],
+      "reason_refs": [
+        "399a97a4-8686-5bc3-9749-7052a1f8d4a3"
+      ],
+      "input_sha256": "5a2015cec58f07e55011fadaeb081d8962342d5e26b100f037ce6ba0b1e38f01",
+      "requirements": [
+        {
+          "role": "handover",
+          "format": "XLSX",
+          "instruction": "请补交两院的正式交接清单。同一行需注明来源机构、原病理号、原蜡块号、接收机构、接收病理号、接收切片号、交接单号，以确认接收院切片对应的原院蜡块。",
+          "required_fields": [
+            "来源机构",
+            "原病理号",
+            "原蜡块号",
+            "接收机构",
+            "接收病理号",
+            "接收切片号",
+            "交接单号"
+          ]
+        }
+      ],
+      "observed_slide": {
+        "slide_id": "SYN-SL-001",
+        "institution": "合成测试乙院",
+        "pathology_id": "SYN-B-2026-009"
+      },
+      "mapping_version": "relay-phase12/2",
+      "requested_roles": [
+        "handover"
+      ]
+    },
+    "case_id": "5961aae9-4c55-4013-bf92-9780df98e76a",
+    "verification_status": "verified",
+    "supplement_status": null,
+    "auto_confirm": true,
+    "reason": null,
+    "relations": [
+      {
+        "relation_type": "report_source_matches_handover",
+        "field": "institution",
+        "verification_status": "verified",
+        "evidence_source": "parsed_document",
+        "evidence": [
+          {
+            "role": "report",
+            "value": "合成测试甲院",
+            "page": 1,
+            "bbox": [
+              0.110079,
+              0.183246,
+              0.203267,
+              0.013921
+            ],
+            "sheet": null,
+            "cell_range": null,
+            "block_ids": [
+              "p1-b0003"
+            ],
+            "evidence_text": "来源机构：合成测试甲院",
+            "confidence": null,
+            "document_id": "4356103c-f35e-4c55-8a3f-e1fb1f0f6d6b",
+            "version": 1,
+            "locator": {
+              "kind": "pdf_page",
+              "page": 1
+            }
+          },
+          {
+            "role": "handover",
+            "value": "合成测试甲院",
+            "page": null,
+            "bbox": null,
+            "sheet": "交接清单",
+            "cell_range": "B8",
+            "block_ids": null,
+            "evidence_text": "来源机构：合成测试甲院",
+            "confidence": null,
+            "document_id": "b6611a97-c441-4a5c-b96d-4181eda42371",
+            "version": 1,
+            "locator": {
+              "kind": "table_row",
+              "sheet": "交接清单",
+              "row": 8
+            }
+          }
+        ],
+        "reason": null
+      },
+      {
+        "relation_type": "report_pathology_matches_handover",
+        "field": "pathology_id",
+        "verification_status": "verified",
+        "evidence_source": "parsed_document",
+        "evidence": [
+          {
+            "role": "report",
+            "value": "SYN-A-2026-001",
+            "page": 1,
+            "bbox": [
+              0.110079,
+              0.212941,
+              0.223575,
+              0.013921
+            ],
+            "sheet": null,
+            "cell_range": null,
+            "block_ids": [
+              "p1-b0004"
+            ],
+            "evidence_text": "病理号：SYN-A-2026-001",
+            "confidence": null,
+            "document_id": "4356103c-f35e-4c55-8a3f-e1fb1f0f6d6b",
+            "version": 1,
+            "locator": {
+              "kind": "pdf_page",
+              "page": 1
+            }
+          },
+          {
+            "role": "handover",
+            "value": "SYN-A-2026-001",
+            "page": null,
+            "bbox": null,
+            "sheet": "交接清单",
+            "cell_range": "C8",
+            "block_ids": null,
+            "evidence_text": "原病理号：SYN-A-2026-001",
+            "confidence": null,
+            "document_id": "b6611a97-c441-4a5c-b96d-4181eda42371",
+            "version": 1,
+            "locator": {
+              "kind": "table_row",
+              "sheet": "交接清单",
+              "row": 8
+            }
+          }
+        ],
+        "reason": null
+      },
+      {
+        "relation_type": "requisition_block_matches_handover",
+        "field": "block_id",
+        "verification_status": "verified",
+        "evidence_source": "parsed_document",
+        "evidence": [
+          {
+            "role": "requisition",
+            "value": "B1",
+            "page": 1,
+            "bbox": [
+              0.110079,
+              0.302026,
+              0.386356,
+              0.013921
+            ],
+            "sheet": null,
+            "cell_range": null,
+            "block_ids": [
+              "p1-b0007"
+            ],
+            "evidence_text": "明确对应关系：样本 SYN-SP-001 对应蜡块 B1",
+            "confidence": null,
+            "document_id": "8a3db12b-fe97-4762-873a-5cd16b761cdf",
+            "version": 1,
+            "locator": {
+              "kind": "pdf_page",
+              "page": 1
+            }
+          },
+          {
+            "role": "handover",
+            "value": "B1",
+            "page": null,
+            "bbox": null,
+            "sheet": "交接清单",
+            "cell_range": "D8",
+            "block_ids": null,
+            "evidence_text": "原蜡块号：B1",
+            "confidence": null,
+            "document_id": "b6611a97-c441-4a5c-b96d-4181eda42371",
+            "version": 1,
+            "locator": {
+              "kind": "table_row",
+              "sheet": "交接清单",
+              "row": 8
+            }
+          }
+        ],
+        "reason": null
+      },
+      {
+        "relation_type": "handover_slide_matches_label",
+        "field": "slide_id",
+        "verification_status": "verified",
+        "evidence_source": "parsed_document",
+        "evidence": [
+          {
+            "role": "handover",
+            "value": "SYN-SL-001",
+            "page": null,
+            "bbox": null,
+            "sheet": "交接清单",
+            "cell_range": "G8",
+            "block_ids": null,
+            "evidence_text": "接收切片号：SYN-SL-001",
+            "confidence": null,
+            "document_id": "b6611a97-c441-4a5c-b96d-4181eda42371",
+            "version": 1,
+            "locator": {
+              "kind": "table_row",
+              "sheet": "交接清单",
+              "row": 8
+            }
+          },
+          {
+            "role": "label",
+            "value": "SYN-SL-001",
+            "page": 1,
+            "bbox": [
+              0.265,
+              0.7090909090909091,
+              0.16444444444444445,
+              0.046363636363636364
+            ],
+            "sheet": null,
+            "cell_range": null,
+            "block_ids": [
+              "p1-b0008",
+              "p1-b0007"
+            ],
+            "evidence_text": "切片号：\nSYN-SL-001",
+            "confidence": 0.9923405647277832,
+            "document_id": "57ceeeef-2be1-41ba-a799-9568fb037a7e",
+            "version": 1,
+            "locator": {
+              "kind": "file"
+            }
+          }
+        ],
+        "reason": null
+      }
+    ],
+    "note": "病例结论依据当前所选原件的可追溯证据链，仍需医生复核。",
+    "field_verification": {
+      "status": "verified",
+      "reason": null
+    },
+    "graph_verification": "cross_hospital_confirmed",
+    "case_graph": {
+      "case_id": "5961aae9-4c55-4013-bf92-9780df98e76a",
+      "versions": {
+        "graph_schema": "case-graph/2",
+        "field_mapping": "relay-phase12/2",
+        "verification_rules": "evidence-rules/3",
+        "input_sha256": "01aebd0e03d880c77f42350dd8da13f4ab28f0b7c71ef74cc4c75ef939e63d8e",
+        "mapping_sha256": "36f0bc718e8618dff16a023d34b9226ecfa4e398266c698c7dd75de9a808b1f1",
+        "documents": [
+          {
+            "document_id": "4356103c-f35e-4c55-8a3f-e1fb1f0f6d6b",
+            "version": 1
+          },
+          {
+            "document_id": "57ceeeef-2be1-41ba-a799-9568fb037a7e",
+            "version": 1
+          },
+          {
+            "document_id": "8a3db12b-fe97-4762-873a-5cd16b761cdf",
+            "version": 1
+          },
+          {
+            "document_id": "b6611a97-c441-4a5c-b96d-4181eda42371",
+            "version": 1
+          }
+        ],
+        "standard": {
+          "system": "HL7 FHIR",
+          "version": "4.0.1"
+        },
+        "handover_mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac",
+        "relay_input_sha256": "f6140a47b74dace42ab8db38ddcd6ba18bfc1f7570b5a2a5fb771a3e90381aef",
+        "selected_extractions": [
+          {
+            "role": "handover",
+            "document_id": "b6611a97-c441-4a5c-b96d-4181eda42371",
+            "version": 1,
+            "sha256": "481d11e71e1a4323b8018e6c95b1bc7ff739536f32d8287fdee8b01911853648",
+            "analyzed_at": "2026-12-10T21:59:36.008967+08:00",
+            "pipeline_version": "1.2.2"
+          },
+          {
+            "role": "label",
+            "document_id": "57ceeeef-2be1-41ba-a799-9568fb037a7e",
+            "version": 1,
+            "sha256": "4c251290d31bbb9a27653c556c5a54f5d4550c996a59086a0134615ea2232450",
+            "analyzed_at": "2026-12-10T21:59:33.278317+08:00",
+            "pipeline_version": "1.2.2"
+          },
+          {
+            "role": "report",
+            "document_id": "4356103c-f35e-4c55-8a3f-e1fb1f0f6d6b",
+            "version": 1,
+            "sha256": "f02f68af73518f13e7b46b66a8242af7a69d7083c63717d5b2c77af3aaf8aaba",
+            "analyzed_at": "2026-12-10T21:59:11.445525+08:00",
+            "pipeline_version": "1.2.2"
+          },
+          {
+            "role": "requisition",
+            "document_id": "8a3db12b-fe97-4762-873a-5cd16b761cdf",
+            "version": 1,
+            "sha256": "e183f2f5a479fbd3d9b08a5e669995f28d162dd7f52e4aa3af16b37145ec3d94",
+            "analyzed_at": "2026-12-10T21:59:15.307246+08:00",
+            "pipeline_version": "1.2.2"
+          }
+        ]
+      },
+      "nodes": [
+        {
+          "id": "c0021134-e391-5d9d-9612-2a97506b89e5",
+          "kind": "slide",
+          "number": "SYN-SL-001",
+          "issuing_org": "合成测试乙院",
+          "scope": "SYN-B-2026-009",
+          "observations": [
+            {
+              "ref": {
+                "document_id": "57ceeeef-2be1-41ba-a799-9568fb037a7e",
+                "version": 1,
+                "locator": {
+                  "kind": "file"
+                }
+              },
+              "source_org": "合成测试乙院",
+              "issuing_org": "合成测试乙院",
+              "scope": "SYN-B-2026-009",
+              "template": "label",
+              "record_kind": "slide_label",
+              "fields": {
+                "slide_no": {
+                  "header": "slide_id",
+                  "raw": "SYN-SL-001"
+                }
+              },
+              "field_evidence": {
+                "institution": [
+                  {
+                    "value": "合成测试乙院",
+                    "status": "evidence_checked",
+                    "confidence": 0.9998753666877747,
+                    "bbox_xywh_normalized": [
+                      0.265,
+                      0.43363636363636365,
+                      0.17722222222222223,
+                      0.05454545454545454
+                    ],
+                    "evidence_text": "接收机构：\n合成测试乙院",
+                    "cell": null,
+                    "ref": {
+                      "document_id": "57ceeeef-2be1-41ba-a799-9568fb037a7e",
+                      "version": 1,
+                      "locator": {
+                        "kind": "file"
+                      }
+                    }
+                  }
+                ],
+                "pathology_id": [
+                  {
+                    "value": "SYN-B-2026-009",
+                    "status": "evidence_checked",
+                    "confidence": 0.9996482133865356,
+                    "bbox_xywh_normalized": [
+                      0.26555555555555554,
+                      0.5736363636363636,
+                      0.235,
+                      0.04363636363636364
+                    ],
+                    "evidence_text": "病理号：\nSYN-B-2026-009",
+                    "cell": null,
+                    "ref": {
+                      "document_id": "57ceeeef-2be1-41ba-a799-9568fb037a7e",
+                      "version": 1,
+                      "locator": {
+                        "kind": "file"
+                      }
+                    }
+                  }
+                ],
+                "slide_id": [
+                  {
+                    "value": "SYN-SL-001",
+                    "status": "evidence_checked",
+                    "confidence": 0.9923405647277832,
+                    "bbox_xywh_normalized": [
+                      0.265,
+                      0.7090909090909091,
+                      0.16444444444444445,
+                      0.046363636363636364
+                    ],
+                    "evidence_text": "切片号：\nSYN-SL-001",
+                    "cell": null,
+                    "ref": {
+                      "document_id": "57ceeeef-2be1-41ba-a799-9568fb037a7e",
+                      "version": 1,
+                      "locator": {
+                        "kind": "file"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen",
+            "url": "https://hl7.org/fhir/R4/specimen.html"
+          }
+        },
+        {
+          "id": "8b5b311f-cd0c-5cc6-983e-9ada6c8e49cb",
+          "kind": "report",
+          "number": "4356103c-f35e-4c55-8a3f-e1fb1f0f6d6b",
+          "issuing_org": "合成测试甲院",
+          "scope": "SYN-A-2026-001",
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "DiagnosticReport",
+            "url": "https://hl7.org/fhir/R4/diagnosticreport.html"
+          },
+          "document_id": "4356103c-f35e-4c55-8a3f-e1fb1f0f6d6b",
+          "display_number": "SYN-A-2026-001"
+        },
+        {
+          "id": "872dd9e1-17ca-50b4-9c79-4058bdbe7b85",
+          "kind": "sample",
+          "number": "SYN-SP-001",
+          "issuing_org": "合成测试甲院",
+          "scope": "SYN-A-2026-001",
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen",
+            "url": "https://hl7.org/fhir/R4/specimen.html"
+          }
+        },
+        {
+          "id": "820b0a06-4204-5243-be95-61ee8bbcd4ed",
+          "kind": "block",
+          "number": "B1",
+          "issuing_org": "合成测试甲院",
+          "scope": "SYN-A-2026-001",
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen",
+            "url": "https://hl7.org/fhir/R4/specimen.html"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "bdfb7fd9-897e-5d3d-abb4-10458845166a",
+          "source": "8b5b311f-cd0c-5cc6-983e-9ada6c8e49cb",
+          "relation": "report_based_on_sample",
+          "target": "872dd9e1-17ca-50b4-9c79-4058bdbe7b85",
+          "status": "confirmed",
+          "reason": "explicit_correspondence",
+          "evidence": [
+            {
+              "ref": {
+                "document_id": "4356103c-f35e-4c55-8a3f-e1fb1f0f6d6b",
+                "version": 1,
+                "locator": {
+                  "kind": "pdf_page",
+                  "page": 1
+                }
+              },
+              "source_org": "合成测试甲院",
+              "issuing_org": "合成测试甲院",
+              "scope": "SYN-A-2026-001",
+              "template": "report",
+              "record_kind": "pathology_report",
+              "fields": {
+                "report_no": {
+                  "header": "report_document_id",
+                  "raw": "4356103c-f35e-4c55-8a3f-e1fb1f0f6d6b"
+                },
+                "sample_no": {
+                  "header": "sample_id",
+                  "raw": "SYN-SP-001"
+                }
+              },
+              "field_evidence": {
+                "institution": {
+                  "value": "合成测试甲院",
+                  "status": "evidence_checked",
+                  "confidence": null,
+                  "bbox_xywh_normalized": [
+                    0.110079,
+                    0.183246,
+                    0.203267,
+                    0.013921
+                  ],
+                  "evidence_text": "来源机构：合成测试甲院",
+                  "cell": null,
+                  "ref": {
+                    "document_id": "4356103c-f35e-4c55-8a3f-e1fb1f0f6d6b",
+                    "version": 1,
+                    "locator": {
+                      "kind": "pdf_page",
+                      "page": 1
+                    }
+                  }
+                },
+                "pathology_id": {
+                  "value": "SYN-A-2026-001",
+                  "status": "evidence_checked",
+                  "confidence": null,
+                  "bbox_xywh_normalized": [
+                    0.110079,
+                    0.212941,
+                    0.223575,
+                    0.013921
+                  ],
+                  "evidence_text": "病理号：SYN-A-2026-001",
+                  "cell": null,
+                  "ref": {
+                    "document_id": "4356103c-f35e-4c55-8a3f-e1fb1f0f6d6b",
+                    "version": 1,
+                    "locator": {
+                      "kind": "pdf_page",
+                      "page": 1
+                    }
+                  }
+                },
+                "sample_id": {
+                  "value": "SYN-SP-001",
+                  "status": "evidence_checked",
+                  "confidence": null,
+                  "bbox_xywh_normalized": [
+                    0.110079,
+                    0.242636,
+                    0.181222,
+                    0.013921
+                  ],
+                  "evidence_text": "样本号：SYN-SP-001",
+                  "cell": null,
+                  "ref": {
+                    "document_id": "4356103c-f35e-4c55-8a3f-e1fb1f0f6d6b",
+                    "version": 1,
+                    "locator": {
+                      "kind": "pdf_page",
+                      "page": 1
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "DiagnosticReport.specimen",
+            "url": "https://hl7.org/fhir/R4/diagnosticreport-definitions.html#DiagnosticReport.specimen"
+          }
+        },
+        {
+          "id": "6f032e18-f7df-55de-b9fe-49ddaea663f8",
+          "source": "820b0a06-4204-5243-be95-61ee8bbcd4ed",
+          "relation": "block_from_sample",
+          "target": "872dd9e1-17ca-50b4-9c79-4058bdbe7b85",
+          "status": "confirmed",
+          "reason": "explicit_correspondence",
+          "evidence": [
+            {
+              "ref": {
+                "document_id": "8a3db12b-fe97-4762-873a-5cd16b761cdf",
+                "version": 1,
+                "locator": {
+                  "kind": "pdf_page",
+                  "page": 1
+                }
+              },
+              "source_org": "合成测试甲院",
+              "issuing_org": "合成测试甲院",
+              "scope": "SYN-A-2026-001",
+              "template": "requisition",
+              "record_kind": "block_registry",
+              "fields": {
+                "sample_no": {
+                  "header": "sample_id",
+                  "raw": "SYN-SP-001"
+                },
+                "block_no": {
+                  "header": "block_id",
+                  "raw": "B1"
+                }
+              },
+              "field_evidence": {
+                "institution": {
+                  "value": "合成测试甲院",
+                  "status": "evidence_checked",
+                  "confidence": null,
+                  "bbox_xywh_normalized": [
+                    0.110079,
+                    0.183246,
+                    0.203267,
+                    0.013921
+                  ],
+                  "evidence_text": "来源机构：合成测试甲院",
+                  "cell": null,
+                  "ref": {
+                    "document_id": "8a3db12b-fe97-4762-873a-5cd16b761cdf",
+                    "version": 1,
+                    "locator": {
+                      "kind": "pdf_page",
+                      "page": 1
+                    }
+                  }
+                },
+                "pathology_id": {
+                  "value": "SYN-A-2026-001",
+                  "status": "evidence_checked",
+                  "confidence": null,
+                  "bbox_xywh_normalized": [
+                    0.110079,
+                    0.212941,
+                    0.223575,
+                    0.013921
+                  ],
+                  "evidence_text": "病理号：SYN-A-2026-001",
+                  "cell": null,
+                  "ref": {
+                    "document_id": "8a3db12b-fe97-4762-873a-5cd16b761cdf",
+                    "version": 1,
+                    "locator": {
+                      "kind": "pdf_page",
+                      "page": 1
+                    }
+                  }
+                },
+                "sample_id": {
+                  "value": "SYN-SP-001",
+                  "status": "evidence_checked",
+                  "confidence": null,
+                  "bbox_xywh_normalized": [
+                    0.110079,
+                    0.242636,
+                    0.181222,
+                    0.013921
+                  ],
+                  "evidence_text": "样本号：SYN-SP-001",
+                  "cell": null,
+                  "ref": {
+                    "document_id": "8a3db12b-fe97-4762-873a-5cd16b761cdf",
+                    "version": 1,
+                    "locator": {
+                      "kind": "pdf_page",
+                      "page": 1
+                    }
+                  }
+                },
+                "block_id": {
+                  "value": "B1",
+                  "status": "evidence_checked",
+                  "confidence": null,
+                  "bbox_xywh_normalized": [
+                    0.110079,
+                    0.302026,
+                    0.386356,
+                    0.013921
+                  ],
+                  "evidence_text": "明确对应关系：样本 SYN-SP-001 对应蜡块 B1",
+                  "cell": null,
+                  "ref": {
+                    "document_id": "8a3db12b-fe97-4762-873a-5cd16b761cdf",
+                    "version": 1,
+                    "locator": {
+                      "kind": "pdf_page",
+                      "page": 1
+                    }
+                  }
+                }
+              }
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.parent",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.parent"
+          }
+        },
+        {
+          "id": "c992dec2-a5c7-5f83-b6d4-fb1c2d3ec8f5",
+          "source": "c0021134-e391-5d9d-9612-2a97506b89e5",
+          "relation": "slide_from_block",
+          "target": "820b0a06-4204-5243-be95-61ee8bbcd4ed",
+          "status": "confirmed",
+          "reason": "explicit_correspondence",
+          "evidence": [
+            {
+              "ref": {
+                "document_id": "b6611a97-c441-4a5c-b96d-4181eda42371",
+                "version": 1,
+                "locator": {
+                  "row": 8,
+                  "kind": "table_row",
+                  "sheet": "交接清单"
+                }
+              },
+              "source_org": "合成测试甲院",
+              "issuing_org": "合成测试乙院",
+              "scope": "SYN-B-2026-009",
+              "template": "handover",
+              "record_kind": "slide_handoff",
+              "fields": {
+                "slide_no": {
+                  "header": "slide_id",
+                  "raw": "SYN-SL-001"
+                },
+                "block_no": {
+                  "header": "block_id",
+                  "raw": "B1"
+                },
+                "block_org": {
+                  "header": "block_issuer",
+                  "raw": "合成测试甲院"
+                },
+                "block_scope": {
+                  "header": "block_accession",
+                  "raw": "SYN-A-2026-001"
+                },
+                "transfer_ref": {
+                  "header": "transfer_ref",
+                  "raw": "SYN-TR-2026-001"
+                }
+              },
+              "field_evidence": {
+                "origin_org": [
+                  {
+                    "cell": "B8",
+                    "value": "合成测试甲院",
+                    "header": "来源机构",
+                    "header_cell": "B7"
+                  }
+                ],
+                "origin_accession": [
+                  {
+                    "cell": "C8",
+                    "value": "SYN-A-2026-001",
+                    "header": "原病理号",
+                    "header_cell": "C7"
+                  }
+                ],
+                "origin_block": [
+                  {
+                    "cell": "D8",
+                    "value": "B1",
+                    "header": "原蜡块号",
+                    "header_cell": "D7"
+                  }
+                ],
+                "receiving_org": [
+                  {
+                    "cell": "E8",
+                    "value": "合成测试乙院",
+                    "header": "接收机构",
+                    "header_cell": "E7"
+                  }
+                ],
+                "receiving_accession": [
+                  {
+                    "cell": "F8",
+                    "value": "SYN-B-2026-009",
+                    "header": "接收病理号",
+                    "header_cell": "F7"
+                  }
+                ],
+                "receiving_slide": [
+                  {
+                    "cell": "G8",
+                    "value": "SYN-SL-001",
+                    "header": "接收切片号",
+                    "header_cell": "G7"
+                  }
+                ],
+                "transfer_ref": [
+                  {
+                    "cell": "H8",
+                    "value": "SYN-TR-2026-001",
+                    "header": "交接单号",
+                    "header_cell": "H7"
+                  }
+                ]
+              }
+            },
+            {
+              "ref": {
+                "document_id": "57ceeeef-2be1-41ba-a799-9568fb037a7e",
+                "version": 1,
+                "locator": {
+                  "kind": "file"
+                }
+              },
+              "source_org": "合成测试乙院",
+              "issuing_org": "合成测试乙院",
+              "scope": "SYN-B-2026-009",
+              "template": "label",
+              "record_kind": "slide_label",
+              "fields": {
+                "slide_no": {
+                  "header": "slide_id",
+                  "raw": "SYN-SL-001"
+                }
+              },
+              "field_evidence": {
+                "institution": [
+                  {
+                    "value": "合成测试乙院",
+                    "status": "evidence_checked",
+                    "confidence": 0.9998753666877747,
+                    "bbox_xywh_normalized": [
+                      0.265,
+                      0.43363636363636365,
+                      0.17722222222222223,
+                      0.05454545454545454
+                    ],
+                    "evidence_text": "接收机构：\n合成测试乙院",
+                    "cell": null,
+                    "ref": {
+                      "document_id": "57ceeeef-2be1-41ba-a799-9568fb037a7e",
+                      "version": 1,
+                      "locator": {
+                        "kind": "file"
+                      }
+                    }
+                  }
+                ],
+                "pathology_id": [
+                  {
+                    "value": "SYN-B-2026-009",
+                    "status": "evidence_checked",
+                    "confidence": 0.9996482133865356,
+                    "bbox_xywh_normalized": [
+                      0.26555555555555554,
+                      0.5736363636363636,
+                      0.235,
+                      0.04363636363636364
+                    ],
+                    "evidence_text": "病理号：\nSYN-B-2026-009",
+                    "cell": null,
+                    "ref": {
+                      "document_id": "57ceeeef-2be1-41ba-a799-9568fb037a7e",
+                      "version": 1,
+                      "locator": {
+                        "kind": "file"
+                      }
+                    }
+                  }
+                ],
+                "slide_id": [
+                  {
+                    "value": "SYN-SL-001",
+                    "status": "evidence_checked",
+                    "confidence": 0.9923405647277832,
+                    "bbox_xywh_normalized": [
+                      0.265,
+                      0.7090909090909091,
+                      0.16444444444444445,
+                      0.046363636363636364
+                    ],
+                    "evidence_text": "切片号：\nSYN-SL-001",
+                    "cell": null,
+                    "ref": {
+                      "document_id": "57ceeeef-2be1-41ba-a799-9568fb037a7e",
+                      "version": 1,
+                      "locator": {
+                        "kind": "file"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "standard": {
+            "system": "HL7 FHIR",
+            "version": "4.0.1",
+            "element": "Specimen.parent",
+            "url": "https://hl7.org/fhir/R4/specimen-definitions.html#Specimen.parent"
+          }
+        }
+      ],
+      "findings": [],
+      "diagnostics": [],
+      "mapping_candidates": [],
+      "relay_findings": [],
+      "traces": [
+        {
+          "start_node_id": "c0021134-e391-5d9d-9612-2a97506b89e5",
+          "report_paths": [
+            {
+              "node_ids": [
+                "c0021134-e391-5d9d-9612-2a97506b89e5",
+                "820b0a06-4204-5243-be95-61ee8bbcd4ed",
+                "872dd9e1-17ca-50b4-9c79-4058bdbe7b85",
+                "8b5b311f-cd0c-5cc6-983e-9ada6c8e49cb"
+              ],
+              "edge_ids": [
+                "c992dec2-a5c7-5f83-b6d4-fb1c2d3ec8f5",
+                "6f032e18-f7df-55de-b9fe-49ddaea663f8",
+                "bdfb7fd9-897e-5d3d-abb4-10458845166a"
+              ]
+            }
+          ],
+          "breakpoints": []
+        }
+      ],
+      "document_verification": {
+        "status": "verified",
+        "reason": null
+      },
+      "evidence_provenance": {
+        "validation_scope": "public_data_or_user_upload",
+        "contains_internal_generated_documents": false,
+        "source_classes": [
+          "user_uploaded_unclassified"
+        ],
+        "extraction_classes": [
+          "system_extraction"
+        ]
+      },
+      "cross_hospital_paths": [
+        {
+          "node_ids": [
+            "c0021134-e391-5d9d-9612-2a97506b89e5",
+            "820b0a06-4204-5243-be95-61ee8bbcd4ed",
+            "872dd9e1-17ca-50b4-9c79-4058bdbe7b85",
+            "8b5b311f-cd0c-5cc6-983e-9ada6c8e49cb"
+          ],
+          "edge_ids": [
+            "c992dec2-a5c7-5f83-b6d4-fb1c2d3ec8f5",
+            "6f032e18-f7df-55de-b9fe-49ddaea663f8",
+            "bdfb7fd9-897e-5d3d-abb4-10458845166a"
+          ]
+        }
+      ],
+      "review_action": "review_originals",
+      "supplement": null
+    },
+    "sources": [
+      {
+        "role": "label",
+        "document_id": "57ceeeef-2be1-41ba-a799-9568fb037a7e",
+        "version": 1,
+        "filename": "切片标签.png",
+        "sha256": "4c251290d31bbb9a27653c556c5a54f5d4550c996a59086a0134615ea2232450",
+        "analysis_status": "completed",
+        "is_latest": true,
+        "source_provenance": "user_uploaded_unclassified",
+        "extraction_provenance": "system_extraction"
+      },
+      {
+        "role": "report",
+        "document_id": "4356103c-f35e-4c55-8a3f-e1fb1f0f6d6b",
+        "version": 1,
+        "filename": "病理报告.pdf",
+        "sha256": "f02f68af73518f13e7b46b66a8242af7a69d7083c63717d5b2c77af3aaf8aaba",
+        "analysis_status": "completed",
+        "is_latest": true,
+        "source_provenance": "user_uploaded_unclassified",
+        "extraction_provenance": "system_extraction"
+      },
+      {
+        "role": "requisition",
+        "document_id": "8a3db12b-fe97-4762-873a-5cd16b761cdf",
+        "version": 1,
+        "filename": "送检单.pdf",
+        "sha256": "e183f2f5a479fbd3d9b08a5e669995f28d162dd7f52e4aa3af16b37145ec3d94",
+        "analysis_status": "completed",
+        "is_latest": true,
+        "source_provenance": "user_uploaded_unclassified",
+        "extraction_provenance": "system_extraction"
+      },
+      {
+        "role": "handover",
+        "document_id": "b6611a97-c441-4a5c-b96d-4181eda42371",
+        "version": 1,
+        "filename": "交接清单.xlsx",
+        "sha256": "481d11e71e1a4323b8018e6c95b1bc7ff739536f32d8287fdee8b01911853648",
+        "analysis_status": "completed",
+        "is_latest": true,
+        "source_provenance": "user_uploaded_unclassified",
+        "extraction_provenance": "system_extraction"
+      }
+    ],
+    "incomplete_sources": [],
+    "validation_scope": "source_documents",
+    "recommendation": {
+      "priority": "routine",
+      "title": "跨院证据链完整",
+      "action": "请沿切片、蜡块、样本、报告的顺序查看原件并完成复核。",
+      "supplement_draft": null
+    }
+  }
+}

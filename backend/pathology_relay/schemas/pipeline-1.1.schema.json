@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.huaweict/pathology-relay/pipeline-1.1.0.json",
+  "title": "Pathology relay asset with spreadsheet and image evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "asset", "pages", "blocks", "field_extraction", "fields", "links"],
+  "properties": {
+    "schema_version": {"const": "1.1.0"},
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filename", "sha256", "byte_size", "page_count"],
+      "properties": {
+        "filename": {"type": "string"},
+        "sha256": {"type": "string"},
+        "byte_size": {"type": "integer", "minimum": 0},
+        "page_count": {"type": "integer", "minimum": 0},
+        "gdc_file_id": {"type": ["string", "null"]},
+        "gdc_case_submitter_id": {"type": ["string", "null"]},
+        "gdc_md5": {"type": ["string", "null"]},
+        "asset_type": {"type": ["string", "null"]}
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page", "parser"],
+        "properties": {
+          "page": {"type": ["integer", "null"], "minimum": 1},
+          "width": {"type": ["number", "null"]},
+          "height": {"type": ["number", "null"]},
+          "rotation": {"type": ["integer", "null"]},
+          "parser": {"enum": ["native_pdf", "ocr", "failed", "native_xlsx"]},
+          "failure_reason": {"type": ["string", "null"]},
+          "native_character_count": {"type": ["integer", "null"]},
+          "image_area_ratio": {"type": ["number", "null"]},
+          "sheet": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["block_id", "page", "text", "bbox", "source", "confidence"],
+        "properties": {
+          "block_id": {"type": "string"},
+          "page": {"type": ["integer", "null"], "minimum": 1},
+          "text": {"type": "string"},
+          "bbox": {
+            "oneOf": [
+              {"type": "null"},
+              {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {"type": "number", "minimum": 0, "maximum": 1}
+              }
+            ]
+          },
+          "source": {"enum": ["native_pdf", "ocr", "native_xlsx"]},
+          "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "sheet": {"type": ["string", "null"]},
+          "cell_range": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "field_extraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "status", "model", "error", "privacy", "rejected"],
+      "properties": {
+        "method": {"enum": ["llm", "not_run"]},
+        "status": {"enum": ["completed", "llm_unavailable", "blocked_privacy", "failed", "not_extracted"]},
+        "model": {"type": ["string", "null"]},
+        "base_url_host": {"type": ["string", "null"]},
+        "error": {"type": ["string", "null"]},
+        "privacy": {"type": "object"},
+        "rejected": {"type": "array"},
+        "prompt_version": {"type": ["string", "null"]},
+        "elapsed_ms": {"type": ["number", "null"], "minimum": 0},
+        "raw_model_output": {"type": ["string", "null"]}
+      }
+    },
+    "fields": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/fieldMap"}
+      ]
+    },
+    "links": {"type": "object"}
+  },
+  "$defs": {
+    "fieldMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["institution", "pathology_id", "sample_id", "block_id", "slide_id", "report_date", "specimen_site", "diagnosis"],
+      "properties": {
+        "institution": {"$ref": "#/$defs/fieldValue"},
+        "pathology_id": {"$ref": "#/$defs/fieldValue"},
+        "sample_id": {"$ref": "#/$defs/fieldValue"},
+        "block_id": {"$ref": "#/$defs/fieldValue"},
+        "slide_id": {"$ref": "#/$defs/fieldValue"},
+        "report_date": {"$ref": "#/$defs/fieldValue"},
+        "specimen_site": {"$ref": "#/$defs/fieldValue"},
+        "diagnosis": {"$ref": "#/$defs/fieldValue"}
+      }
+    },
+    "fieldValue": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["candidates"],
+          "properties": {
+            "candidates": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["value", "page", "evidence_text", "bbox", "block_ids", "extraction_status"],
+                "properties": {
+                  "value": {"type": "string"},
+                  "page": {"type": ["integer", "null"], "minimum": 1},
+                  "evidence_text": {"type": "string"},
+                  "bbox": {
+                    "oneOf": [
+                      {"type": "null"},
+                      {
+                        "type": "array",
+                        "minItems": 4,
+                        "maxItems": 4,
+                        "items": {"type": "number", "minimum": 0, "maximum": 1}
+                      }
+                    ]
+                  },
+                  "block_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+                  "extraction_status": {"enum": ["extracted", "needs_human_review", "conflict"]},
+                  "sheet": {"type": ["string", "null"]},
+                  "cell_range": {"type": ["string", "null"]}
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

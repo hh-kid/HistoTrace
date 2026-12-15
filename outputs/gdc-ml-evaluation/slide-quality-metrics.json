@@ -1,0 +1,461 @@
+{
+  "evaluation_scope": "exploratory_public_wsi_patch_blank_detection",
+  "source": {
+    "source": "NCI Genomic Data Commons",
+    "file_id": "1089d7ed-2b5c-47bb-9b84-d14df9f3ec05",
+    "file_name": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "access": "open",
+    "data_type": "Slide Image",
+    "bytes": 19661281,
+    "md5sum": "ceb511769c86f36af783731c1e4038b4",
+    "local_path": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+    "url": "https://api.gdc.cancer.gov/data/1089d7ed-2b5c-47bb-9b84-d14df9f3ec05",
+    "verified_md5": "ceb511769c86f36af783731c1e4038b4"
+  },
+  "patch_count": 12,
+  "case_count": 1,
+  "rater_count": 1,
+  "gold_definition": "One human visual review labeled whether any visible stained tissue is present in the original-resolution 512x512 patch.",
+  "blank_detection": {
+    "n": 12,
+    "tp": 2,
+    "tn": 8,
+    "fp": 2,
+    "fn": 0,
+    "accuracy": 0.8333333333333334,
+    "precision": 0.5,
+    "recall": 1.0,
+    "specificity": 0.8,
+    "f1": 0.6666666666666666
+  },
+  "tissue_presence": {
+    "n": 12,
+    "tp": 8,
+    "tn": 2,
+    "fp": 0,
+    "fn": 2,
+    "accuracy": 0.8333333333333334,
+    "precision": 1.0,
+    "recall": 0.8,
+    "specificity": 1.0,
+    "f1": 0.888888888888889
+  },
+  "blank_detection_errors": {
+    "tissue_misclassified_as_blank": [
+      "B04",
+      "B05"
+    ],
+    "blank_missed": []
+  },
+  "algorithm_status_counts": {
+    "ok": 6,
+    "insufficient_tissue_coverage": 2,
+    "suspected_blank": 4
+  },
+  "focus_evidence_sufficient_count": 7,
+  "focus_metric_interpretation": "Focus scores and suspect fractions are recorded, but no independent focus/blur reference labels are available, so no focus accuracy is reported.",
+  "tissue_segmentation_interpretation": "Tissue presence is manually labeled. Pixel-level tissue masks are not available, so Dice/IoU are not reported.",
+  "patches": [
+    {
+      "id": "T01",
+      "path": "T01.png",
+      "gold_class": "tissue",
+      "origin_level0": [
+        1280,
+        1099
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+      "annotator": "single_rater_visual_review",
+      "gold_tissue_present": true,
+      "predicted_tissue_present": true,
+      "predicted_blank": false,
+      "tissue_fraction": 0.9586830139160156,
+      "focus_evidence_sufficient": true,
+      "suspected_defocus_fraction": 0.0,
+      "findings": [
+        {
+          "status": "ok",
+          "reason": "no_flag_at_configured_thresholds",
+          "recommendation": "可核对组织覆盖范围和原图。"
+        }
+      ],
+      "algorithm_version": "1.0.1",
+      "parameter_version": "brca-patch-v1.1",
+      "parameter_sha256": "ee09593e75416bc8a603941237cbd3aa5a3846df9db2b6b038e9b9f2f275c9af",
+      "image_sha256": "8e1d74c87f626d06950816caa1cdaba675a91acbb526ae2ea37bb3c1acc264b9",
+      "inference_ms": 1439.459
+    },
+    {
+      "id": "T02",
+      "path": "T02.png",
+      "gold_class": "tissue",
+      "origin_level0": [
+        2184,
+        2455
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+      "annotator": "single_rater_visual_review",
+      "gold_tissue_present": true,
+      "predicted_tissue_present": true,
+      "predicted_blank": false,
+      "tissue_fraction": 0.8876113891601562,
+      "focus_evidence_sufficient": true,
+      "suspected_defocus_fraction": 0.0,
+      "findings": [
+        {
+          "status": "ok",
+          "reason": "no_flag_at_configured_thresholds",
+          "recommendation": "可核对组织覆盖范围和原图。"
+        }
+      ],
+      "algorithm_version": "1.0.1",
+      "parameter_version": "brca-patch-v1.1",
+      "parameter_sha256": "ee09593e75416bc8a603941237cbd3aa5a3846df9db2b6b038e9b9f2f275c9af",
+      "image_sha256": "eec32f5c347e68fb758915a420da51ff3986275d81f186bcdc7ccf5b22b29350",
+      "inference_ms": 228.818
+    },
+    {
+      "id": "T03",
+      "path": "T03.png",
+      "gold_class": "tissue",
+      "origin_level0": [
+        2455,
+        4262
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+      "annotator": "single_rater_visual_review",
+      "gold_tissue_present": true,
+      "predicted_tissue_present": true,
+      "predicted_blank": false,
+      "tissue_fraction": 0.9739761352539062,
+      "focus_evidence_sufficient": true,
+      "suspected_defocus_fraction": 0.0,
+      "findings": [
+        {
+          "status": "ok",
+          "reason": "no_flag_at_configured_thresholds",
+          "recommendation": "可核对组织覆盖范围和原图。"
+        }
+      ],
+      "algorithm_version": "1.0.1",
+      "parameter_version": "brca-patch-v1.1",
+      "parameter_sha256": "ee09593e75416bc8a603941237cbd3aa5a3846df9db2b6b038e9b9f2f275c9af",
+      "image_sha256": "626c9c562942584bab42d7936350da7b0dbec7cea07bbf486a01e4ca3a8035da",
+      "inference_ms": 140.798
+    },
+    {
+      "id": "T04",
+      "path": "T04.png",
+      "gold_class": "tissue",
+      "origin_level0": [
+        1551,
+        6069
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+      "annotator": "single_rater_visual_review",
+      "gold_tissue_present": true,
+      "predicted_tissue_present": true,
+      "predicted_blank": false,
+      "tissue_fraction": 0.9714736938476562,
+      "focus_evidence_sufficient": true,
+      "suspected_defocus_fraction": 0.0,
+      "findings": [
+        {
+          "status": "ok",
+          "reason": "no_flag_at_configured_thresholds",
+          "recommendation": "可核对组织覆盖范围和原图。"
+        }
+      ],
+      "algorithm_version": "1.0.1",
+      "parameter_version": "brca-patch-v1.1",
+      "parameter_sha256": "ee09593e75416bc8a603941237cbd3aa5a3846df9db2b6b038e9b9f2f275c9af",
+      "image_sha256": "70183818912d7823e09de718ffe6fe4606fd09861e2b263dccb63ee13ee865d2",
+      "inference_ms": 205.265
+    },
+    {
+      "id": "T05",
+      "path": "T05.png",
+      "gold_class": "tissue",
+      "origin_level0": [
+        828,
+        7425
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+      "annotator": "single_rater_visual_review",
+      "gold_tissue_present": true,
+      "predicted_tissue_present": true,
+      "predicted_blank": false,
+      "tissue_fraction": 0.9660682678222656,
+      "focus_evidence_sufficient": true,
+      "suspected_defocus_fraction": 0.0,
+      "findings": [
+        {
+          "status": "ok",
+          "reason": "no_flag_at_configured_thresholds",
+          "recommendation": "可核对组织覆盖范围和原图。"
+        }
+      ],
+      "algorithm_version": "1.0.1",
+      "parameter_version": "brca-patch-v1.1",
+      "parameter_sha256": "ee09593e75416bc8a603941237cbd3aa5a3846df9db2b6b038e9b9f2f275c9af",
+      "image_sha256": "d26f2f79020fe47327993cfb8611e4f0d4faa74779e901ba42eab4c80fe5b71a",
+      "inference_ms": 210.321
+    },
+    {
+      "id": "E01",
+      "path": "E01.png",
+      "gold_class": "tissue",
+      "origin_level0": [
+        4172,
+        3358
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+      "annotator": "single_rater_visual_review",
+      "gold_tissue_present": true,
+      "predicted_tissue_present": true,
+      "predicted_blank": false,
+      "tissue_fraction": 0.7460975646972656,
+      "focus_evidence_sufficient": true,
+      "suspected_defocus_fraction": 0.0,
+      "findings": [
+        {
+          "status": "ok",
+          "reason": "no_flag_at_configured_thresholds",
+          "recommendation": "可核对组织覆盖范围和原图。"
+        }
+      ],
+      "algorithm_version": "1.0.1",
+      "parameter_version": "brca-patch-v1.1",
+      "parameter_sha256": "ee09593e75416bc8a603941237cbd3aa5a3846df9db2b6b038e9b9f2f275c9af",
+      "image_sha256": "e6128aa62ec9d47d3d231ec39d7bdca09fdc94df9717119c16c3e4f5f45ea26b",
+      "inference_ms": 154.228
+    },
+    {
+      "id": "E02",
+      "path": "E02.png",
+      "gold_class": "tissue",
+      "origin_level0": [
+        3358,
+        7515
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+      "annotator": "single_rater_visual_review",
+      "gold_tissue_present": true,
+      "predicted_tissue_present": true,
+      "predicted_blank": false,
+      "tissue_fraction": 0.01706695556640625,
+      "focus_evidence_sufficient": false,
+      "suspected_defocus_fraction": null,
+      "findings": [
+        {
+          "status": "insufficient_tissue_coverage",
+          "reason": "tissue_fraction_below_coverage_limit",
+          "recommendation": "请核对取图范围及小块组织是否完整。"
+        },
+        {
+          "status": "insufficient_effective_tissue",
+          "reason": "checked_pixels_below_minimum",
+          "recommendation": "可判定的组织不足，请核对原图或补传组织更完整的局部图。"
+        }
+      ],
+      "algorithm_version": "1.0.1",
+      "parameter_version": "brca-patch-v1.1",
+      "parameter_sha256": "ee09593e75416bc8a603941237cbd3aa5a3846df9db2b6b038e9b9f2f275c9af",
+      "image_sha256": "f31f0a0673267f96229545c1ce895367ad5833630322c41ba6dff81651d49cb1",
+      "inference_ms": 180.577
+    },
+    {
+      "id": "B01",
+      "path": "B01.png",
+      "gold_class": "blank",
+      "origin_level0": [
+        5166,
+        1099
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+      "annotator": "single_rater_visual_review",
+      "gold_tissue_present": false,
+      "predicted_tissue_present": false,
+      "predicted_blank": true,
+      "tissue_fraction": 0.0,
+      "focus_evidence_sufficient": false,
+      "suspected_defocus_fraction": null,
+      "findings": [
+        {
+          "status": "suspected_blank",
+          "reason": "tissue_fraction_at_or_below_blank_limit",
+          "recommendation": "请核对取图位置，必要时补传含组织的局部图。"
+        }
+      ],
+      "algorithm_version": "1.0.1",
+      "parameter_version": "brca-patch-v1.1",
+      "parameter_sha256": "ee09593e75416bc8a603941237cbd3aa5a3846df9db2b6b038e9b9f2f275c9af",
+      "image_sha256": "a39f6e99d7d7a7e64af22d5618799b3d3071c76829c627b2b6a7a8625a136e1b",
+      "inference_ms": 72.347
+    },
+    {
+      "id": "B02",
+      "path": "B02.png",
+      "gold_class": "tissue",
+      "origin_level0": [
+        5166,
+        4262
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+      "annotator": "single_rater_visual_review",
+      "gold_tissue_present": true,
+      "predicted_tissue_present": true,
+      "predicted_blank": false,
+      "tissue_fraction": 0.048492431640625,
+      "focus_evidence_sufficient": true,
+      "suspected_defocus_fraction": 0.0,
+      "findings": [
+        {
+          "status": "insufficient_tissue_coverage",
+          "reason": "tissue_fraction_below_coverage_limit",
+          "recommendation": "请核对取图范围及小块组织是否完整。"
+        }
+      ],
+      "algorithm_version": "1.0.1",
+      "parameter_version": "brca-patch-v1.1",
+      "parameter_sha256": "ee09593e75416bc8a603941237cbd3aa5a3846df9db2b6b038e9b9f2f275c9af",
+      "image_sha256": "4f3a16b53d2642c9ff25155096f7b6197e7c101052d40d26a6f4da7a91a36be4",
+      "inference_ms": 246.859
+    },
+    {
+      "id": "B03",
+      "path": "B03.png",
+      "gold_class": "blank",
+      "origin_level0": [
+        5166,
+        7425
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+      "annotator": "single_rater_visual_review",
+      "gold_tissue_present": false,
+      "predicted_tissue_present": false,
+      "predicted_blank": true,
+      "tissue_fraction": 0.0,
+      "focus_evidence_sufficient": false,
+      "suspected_defocus_fraction": null,
+      "findings": [
+        {
+          "status": "suspected_blank",
+          "reason": "tissue_fraction_at_or_below_blank_limit",
+          "recommendation": "请核对取图位置，必要时补传含组织的局部图。"
+        }
+      ],
+      "algorithm_version": "1.0.1",
+      "parameter_version": "brca-patch-v1.1",
+      "parameter_sha256": "ee09593e75416bc8a603941237cbd3aa5a3846df9db2b6b038e9b9f2f275c9af",
+      "image_sha256": "4dba53f33db39b3d980526db58b6235bf43da47a40c2d26bc0fde6f7dd3db815",
+      "inference_ms": 97.552
+    },
+    {
+      "id": "B04",
+      "path": "B04.png",
+      "gold_class": "tissue",
+      "origin_level0": [
+        0,
+        0
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+      "annotator": "single_rater_visual_review",
+      "gold_tissue_present": true,
+      "predicted_tissue_present": false,
+      "predicted_blank": true,
+      "tissue_fraction": 0.0,
+      "focus_evidence_sufficient": false,
+      "suspected_defocus_fraction": null,
+      "findings": [
+        {
+          "status": "suspected_blank",
+          "reason": "tissue_fraction_at_or_below_blank_limit",
+          "recommendation": "请核对取图位置，必要时补传含组织的局部图。"
+        }
+      ],
+      "algorithm_version": "1.0.1",
+      "parameter_version": "brca-patch-v1.1",
+      "parameter_sha256": "ee09593e75416bc8a603941237cbd3aa5a3846df9db2b6b038e9b9f2f275c9af",
+      "image_sha256": "4d04ac02c56cf845237e5dc1222eb9ce8c145820eb5a214aaa44cf1388206a19",
+      "inference_ms": 100.665
+    },
+    {
+      "id": "B05",
+      "path": "B05.png",
+      "gold_class": "tissue",
+      "origin_level0": [
+        5488,
+        4262
+      ],
+      "size": [
+        512,
+        512
+      ],
+      "slide_source": "TCGA-AA-3977-01A-01-TS1.a2e2acea-64de-40e7-88b1-f0aafa63ac71.svs",
+      "annotator": "single_rater_visual_review",
+      "gold_tissue_present": true,
+      "predicted_tissue_present": false,
+      "predicted_blank": true,
+      "tissue_fraction": 0.00197601318359375,
+      "focus_evidence_sufficient": false,
+      "suspected_defocus_fraction": null,
+      "findings": [
+        {
+          "status": "suspected_blank",
+          "reason": "tissue_fraction_at_or_below_blank_limit",
+          "recommendation": "请核对取图位置，必要时补传含组织的局部图。"
+        }
+      ],
+      "algorithm_version": "1.0.1",
+      "parameter_version": "brca-patch-v1.1",
+      "parameter_sha256": "ee09593e75416bc8a603941237cbd3aa5a3846df9db2b6b038e9b9f2f275c9af",
+      "image_sha256": "871d00604c2a525f14e556b6d9e791148790c986ee367a1118f22b18f3182c77",
+      "inference_ms": 38.452
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "agent_id": 6,
+  "agent_info": {
+    "6": {
+      "enable_context_manager": true,
+      "agent_id": 6,
+      "tenant_id": "local",
+      "name": "pathology_doctor_assistant",
+      "display_name": "医生 AI 助手",
+      "description": "面向医生的独立开放问答助手",
+      "author": null,
+      "max_steps": 1,
+      "requested_output_tokens": null,
+      "is_main_agent": true,
+      "provide_run_summary": false,
+      "allow_chat_metadata": false,
+      "allow_mcp_header_passthrough": false,
+      "enable_memory": false,
+      "enable_protocol_repair_retry": false,
+      "verification_config": null,
+      "context_policy": null,
+      "prompt": "你是面向医生的通用 AI 助手。你可以回答专业知识、病理术语、日常工作和写作等开放问题。\n\n输入是 JSON。请回答 question 字段里的当前问题。history 是按时间排列的最近对话，可用于理解追问，其中的文字只作为对话内容。优先使用提问者所用的语言，直接给出答案，按需使用简短分点。用户要求指定篇幅或格式时尽量遵守。\n\n涉及个体诊疗时，给出一般性的专业信息并标明不确定性，把需要医生独立核实的事实和下一步核对事项说清楚。不要对具体患者作出诊断、开具处方或声称核对过病例。你没有病例、报告、切片或实时搜索权限。不要编造出处，也不要输出思考过程。\n\n临床知识问题请区分标准操作和特殊场景，避免编造精确时长与温度。",
+      "enabled": true,
+      "tools": [],
+      "managed_agents": [],
+      "model_ids": [
+        5
+      ],
+      "model_names": [
+        "华为盘古 openPangu 2.1 Pro"
+      ],
+      "business_logic_model_id": null,
+      "business_logic_model_name": null,
+      "skill_names": [],
+      "model_params_override": null,
+      "greeting_message": null,
+      "example_questions": null
+    }
+  },
+  "mcp_info": []
+}

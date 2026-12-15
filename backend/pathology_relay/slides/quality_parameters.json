@@ -1,0 +1,43 @@
+{
+  "parameter_version": "brca-patch-v1.1",
+  "min_image_side_px": 256,
+  "max_image_pixels": 16777216,
+  "max_file_bytes": 33554432,
+  "blank_max_tissue_fraction": 0.006,
+  "coverage_min_tissue_fraction": 0.12,
+  "tissue": {
+    "strong_saturation_min": 22,
+    "strong_lightness_max": 240,
+    "strong_lab_a_min": 136,
+    "strong_lab_b_max": 121,
+    "pale_saturation_min": 8,
+    "pale_lightness_max": 249,
+    "pale_lab_a_min": 132,
+    "pale_lab_b_max": 122,
+    "lab_a_floor": 129,
+    "close_radius_px": 1,
+    "min_pale_component_px": 22,
+    "min_seeded_component_px": 8,
+    "min_strong_pixels": 3,
+    "background_lightness_min": 235,
+    "background_saturation_max": 26,
+    "background_lab_tolerance": 5,
+    "background_local_range_max": 6,
+    "background_texture_radius_px": 2,
+    "background_min_support": 0.6
+  },
+  "focus": {
+    "metric": "laplacian",
+    "tile_size_px": 128,
+    "stride_px": 64,
+    "tile_min_tissue_fraction": 0.2,
+    "tile_min_interior_px": 768,
+    "boundary_margin_px": 3,
+    "laplacian_threshold": 45.0,
+    "tenengrad_threshold": 2200.0,
+    "suspect_vote_fraction": 0.5,
+    "min_checked_px": 2048,
+    "min_checked_tissue_fraction": 0.2,
+    "merge_gap_px": 8
+  }
+}

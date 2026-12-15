@@ -1,0 +1,1140 @@
+{
+  "evaluation_type": "real_public_report_ocr_identifier_fields",
+  "dataset": "60 GDC public pathology reports across TCGA-BRCA, TCGA-COAD and TCGA-LUAD",
+  "reference_source": "GDC case/sample registration plus pathology_report_uuid filename registration relation",
+  "ocr_engine": "PaddleOCR 3.7 PP-OCRv6 English pipeline, page rasterized at 120 dpi",
+  "field_metrics": {
+    "sample_barcode": {
+      "metrics_computed": true,
+      "gold_presence_basis": "Exact identifier appears in the GDC PDF native text layer and matches GDC registration metadata.",
+      "reference_instances": 6,
+      "predicted_instances": 6,
+      "true_positive": 6,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact_case_accuracy": 1.0
+    },
+    "report_uuid": {
+      "metrics_computed": false,
+      "gold_presence_basis": "Exact identifier appears in the GDC PDF native text layer and matches GDC registration metadata.",
+      "reference_instances": 0,
+      "predicted_instances": 0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "precision": null,
+      "recall": null,
+      "exact_case_accuracy": null
+    }
+  },
+  "cases": [
+    {
+      "case_code": "TCGA-A8-A075",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-A8-A075-01A",
+      "expected_sample_id": "TCGA-A8-A075-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [
+        "TCGA-A8-A075-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-A8-A075-01A-PR"
+      ],
+      "expected_report_uuid": "6643B290-5D7A-4649-B57D-47A5BA4E8D31",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "6643B298-5D7A-4649-B57D-47A5BA4E8D31"
+      ],
+      "ocr_ms": 12436.759,
+      "predicted_sample_id": [
+        "TCGA-A8-A075-01A"
+      ],
+      "predicted_report_uuid": [
+        "6643B298-5D7A-4649-B57D-47A5BA4E8D31"
+      ]
+    },
+    {
+      "case_code": "TCGA-A8-A08B",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-A8-A08B-01A",
+      "expected_sample_id": "TCGA-A8-A08B-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [
+        "TCGA-A8-A08B-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-A8-A08B-01A-PR"
+      ],
+      "expected_report_uuid": "2261B407-340D-4BB3-94BC-F06096FBDA80",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "2261B407-340D-48B3-94BC-F06096FBDA80"
+      ],
+      "ocr_ms": 12983.573,
+      "predicted_sample_id": [
+        "TCGA-A8-A08B-01A"
+      ],
+      "predicted_report_uuid": [
+        "2261B407-340D-48B3-94BC-F06096FBDA80"
+      ]
+    },
+    {
+      "case_code": "TCGA-A8-A08C",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-A8-A08C-01A",
+      "expected_sample_id": "TCGA-A8-A08C-01A",
+      "reference_visible_sample_barcode": true,
+      "predicted_sample_barcodes": [
+        "TCGA-A8-A08C-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-A8-A08C-01A-PR"
+      ],
+      "expected_report_uuid": "6E136F3D-A6E1-4541-AA4B-65BC5872DE06",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "6E136F3D-A6E1-4541-AA4B-65BC5872DE06"
+      ],
+      "ocr_ms": 17114.097,
+      "predicted_sample_id": [
+        "TCGA-A8-A08C-01A"
+      ],
+      "predicted_report_uuid": [
+        "6E136F3D-A6E1-4541-AA4B-65BC5872DE06"
+      ]
+    },
+    {
+      "case_code": "TCGA-A8-A092",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-A8-A092-01A",
+      "expected_sample_id": "TCGA-A8-A092-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [
+        "TCGA-A8-A092-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-A8-A092-01A-PR"
+      ],
+      "expected_report_uuid": "93D66EAD-B7D3-4688-8EC9-75C4380619D9",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "93D66EAD-B7D3-4688-8EC9-75C4380619D9"
+      ],
+      "ocr_ms": 20832.316,
+      "predicted_sample_id": [
+        "TCGA-A8-A092-01A"
+      ],
+      "predicted_report_uuid": [
+        "93D66EAD-B7D3-4688-8EC9-75C4380619D9"
+      ]
+    },
+    {
+      "case_code": "TCGA-A8-A09C",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-A8-A09C-01A",
+      "expected_sample_id": "TCGA-A8-A09C-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [
+        "TCGA-A8-A09C-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-A8-A09C-01A-PR"
+      ],
+      "expected_report_uuid": "1E002C47-CEC6-491C-9E67-B289687D5B66",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "1E002C47-CEC6-491C-9E67-B289687D5B66"
+      ],
+      "ocr_ms": 30785.22,
+      "predicted_sample_id": [
+        "TCGA-A8-A09C-01A"
+      ],
+      "predicted_report_uuid": [
+        "1E002C47-CEC6-491C-9E67-B289687D5B66"
+      ]
+    },
+    {
+      "case_code": "TCGA-AN-A049",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AN-A049-01A",
+      "expected_sample_id": "TCGA-AN-A049-01A",
+      "reference_visible_sample_barcode": true,
+      "predicted_sample_barcodes": [
+        "TCGA-AN-A049-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-AN-A049-01A-PR"
+      ],
+      "expected_report_uuid": "8C2B719A-D45A-4DF3-BA61-908A2E1F6D1D",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "8C2B719A-D45A-4DF3-BA61-908A2E1F6D1D"
+      ],
+      "ocr_ms": 26522.32,
+      "predicted_sample_id": [
+        "TCGA-AN-A049-01A"
+      ],
+      "predicted_report_uuid": [
+        "8C2B719A-D45A-4DF3-BA61-908A2E1F6D1D"
+      ]
+    },
+    {
+      "case_code": "TCGA-AN-A04C",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AN-A04C-01A",
+      "expected_sample_id": "TCGA-AN-A04C-01A",
+      "reference_visible_sample_barcode": true,
+      "predicted_sample_barcodes": [
+        "TCGA-AN-A04C-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-AN-A04C-01A-PR"
+      ],
+      "expected_report_uuid": "045B2852-E1FF-4376-8F39-60FC940224D0",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "045B2852-E1FF-4376-8F39-60FC940224D0"
+      ],
+      "ocr_ms": 20647.049,
+      "predicted_sample_id": [
+        "TCGA-AN-A04C-01A"
+      ],
+      "predicted_report_uuid": [
+        "045B2852-E1FF-4376-8F39-60FC940224D0"
+      ]
+    },
+    {
+      "case_code": "TCGA-AN-A0XL",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AN-A0XL-01A",
+      "expected_sample_id": "TCGA-AN-A0XL-01A",
+      "reference_visible_sample_barcode": true,
+      "predicted_sample_barcodes": [
+        "TCGA-AN-A0XL-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-AN-A0XL-01A-PR"
+      ],
+      "expected_report_uuid": "A85A959B-F18C-43D3-8BBF-770DA2189462",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "A85A959B-F18C-43D3-88BF-778DA2189462"
+      ],
+      "ocr_ms": 21272.209,
+      "predicted_sample_id": [
+        "TCGA-AN-A0XL-01A"
+      ],
+      "predicted_report_uuid": [
+        "A85A959B-F18C-43D3-88BF-778DA2189462"
+      ]
+    },
+    {
+      "case_code": "TCGA-AN-A0XS",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AN-A0XS-01A",
+      "expected_sample_id": "TCGA-AN-A0XS-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [
+        "TCGA-AN-A0XS-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-AN-A0XS-01A-PR"
+      ],
+      "expected_report_uuid": "D5C9D3FF-3799-4773-8A86-B000DBE42BD8",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "D5C9D3FF-3799-4773-8A86-B080DBE42BD8"
+      ],
+      "ocr_ms": 17821.458,
+      "predicted_sample_id": [
+        "TCGA-AN-A0XS-01A"
+      ],
+      "predicted_report_uuid": [
+        "D5C9D3FF-3799-4773-8A86-B080DBE42BD8"
+      ]
+    },
+    {
+      "case_code": "TCGA-AN-A0XW",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AN-A0XW-01A",
+      "expected_sample_id": "TCGA-AN-A0XW-01A",
+      "reference_visible_sample_barcode": true,
+      "predicted_sample_barcodes": [
+        "TCGA-AN-A0XW-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-AN-A0XW-01A-PR"
+      ],
+      "expected_report_uuid": "5CBC6417-4E3D-4E9C-AE93-A56B777EF2F4",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "5CBC6417-4E3D-4E9C-AE93-A56B777EF2F4"
+      ],
+      "ocr_ms": 16717.247,
+      "predicted_sample_id": [
+        "TCGA-AN-A0XW-01A"
+      ],
+      "predicted_report_uuid": [
+        "5CBC6417-4E3D-4E9C-AE93-A56B777EF2F4"
+      ]
+    },
+    {
+      "case_code": "TCGA-AR-A0TT",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AR-A0TT-01A",
+      "expected_sample_id": "TCGA-AR-A0TT-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [
+        "TCGA-AR-A0TT-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-AR-A0TT-01A-PR"
+      ],
+      "expected_report_uuid": "E9231B33-E1CE-4396-9F9E-03DBF049919A",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "E9231B33-E1CE-4396-9F9E-03DBF049919A"
+      ],
+      "ocr_ms": 22022.568,
+      "predicted_sample_id": [
+        "TCGA-AR-A0TT-01A"
+      ],
+      "predicted_report_uuid": [
+        "E9231B33-E1CE-4396-9F9E-03DBF049919A"
+      ]
+    },
+    {
+      "case_code": "TCGA-AR-A1AR",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AR-A1AR-01A",
+      "expected_sample_id": "TCGA-AR-A1AR-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [
+        "TCGA-AR-A1AR-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-AR-A1AR-01A-PR"
+      ],
+      "expected_report_uuid": "747FB91B-F523-4FA0-91DD-6014EF55643D",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "747FB91B-F523-4FA0-91DD-6014EF55643D"
+      ],
+      "ocr_ms": 16687.604,
+      "predicted_sample_id": [
+        "TCGA-AR-A1AR-01A"
+      ],
+      "predicted_report_uuid": [
+        "747FB91B-F523-4FA0-91DD-6014EF55643D"
+      ]
+    },
+    {
+      "case_code": "TCGA-AR-A2LE",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AR-A2LE-01A",
+      "expected_sample_id": "TCGA-AR-A2LE-01A",
+      "reference_visible_sample_barcode": true,
+      "predicted_sample_barcodes": [
+        "TCGA-AR-A2LE-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-AR-A2LE-01A-PR"
+      ],
+      "expected_report_uuid": "95DC80AB-C070-4613-8C11-A124AEDF9754",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "95DC80AB-C070-4613-8C11-A124AEDF9754"
+      ],
+      "ocr_ms": 19340.542,
+      "predicted_sample_id": [
+        "TCGA-AR-A2LE-01A"
+      ],
+      "predicted_report_uuid": [
+        "95DC80AB-C070-4613-8C11-A124AEDF9754"
+      ]
+    },
+    {
+      "case_code": "TCGA-E9-A1N9",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-E9-A1N9-01A",
+      "expected_sample_id": "TCGA-E9-A1N9-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "39D6D1DE-2CAE-470F-836B-926242F46E67",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 15003.6,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-E9-A1NA",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-E9-A1NA-01A",
+      "expected_sample_id": "TCGA-E9-A1NA-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "595BB256-2F3D-493A-AA90-022BE0CC995F",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 15534.446,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-E9-A1ND",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-E9-A1ND-01A",
+      "expected_sample_id": "TCGA-E9-A1ND-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "AC26EE69-27D8-4523-917A-68573F5F614E",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 16517.611,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-E9-A1NE",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-E9-A1NE-01A",
+      "expected_sample_id": "TCGA-E9-A1NE-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "CF6E29A2-FAE6-45BB-B625-33877887A89E",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 15207.641,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-E9-A1NG",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-E9-A1NG-01A",
+      "expected_sample_id": "TCGA-E9-A1NG-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "73953A70-DAC0-443A-AC04-28BDA8D5F673",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 16264.663,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-E9-A1NH",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-E9-A1NH-01A",
+      "expected_sample_id": "TCGA-E9-A1NH-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "A6248687-C0C0-4DEF-9D92-196CBDB5CBDE",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 15068.311,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-E9-A2JS",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-E9-A2JS-01A",
+      "expected_sample_id": "TCGA-E9-A2JS-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [
+        "TCGA-E9-A2JS-01A-PR"
+      ],
+      "sample_barcode_matches": [
+        "TCGA-E9-A2JS-01A-PR"
+      ],
+      "expected_report_uuid": "1DFFCBD1-962D-4E9B-BEE1-726CABE3AA95",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [
+        "1DFFCBD1-962D-4E9B-BEE1-726CABE3AA95"
+      ],
+      "ocr_ms": 20112.909,
+      "predicted_sample_id": [
+        "TCGA-E9-A2JS-01A"
+      ],
+      "predicted_report_uuid": [
+        "1DFFCBD1-962D-4E9B-BEE1-726CABE3AA95"
+      ]
+    },
+    {
+      "case_code": "TCGA-AA-3489",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3489-01A",
+      "expected_sample_id": "TCGA-AA-3489-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "FCC3F802-40C7-4BCB-9F32-49BB1BBB7BB2",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 12806.054,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3496",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3496-01A",
+      "expected_sample_id": "TCGA-AA-3496-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "0160BBA3-9274-4457-BF4A-CA77C8F050B8",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 11487.042,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3509",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3509-01A",
+      "expected_sample_id": "TCGA-AA-3509-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "82C6FF26-495D-4E6A-B00C-CD4CE99E55D1",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 12029.7,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3511",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3511-01A",
+      "expected_sample_id": "TCGA-AA-3511-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "D91B5111-C16E-4409-9381-40ABD88730A7",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 10680.484,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3524",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3524-01A",
+      "expected_sample_id": "TCGA-AA-3524-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "21A38B39-57BE-4CA0-AD3F-F81463E63A05",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 11122.196,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3532",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3532-01A",
+      "expected_sample_id": "TCGA-AA-3532-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "82516932-0618-4E40-9B7F-BCC09639E261",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 9112.479,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3538",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3538-01A",
+      "expected_sample_id": "TCGA-AA-3538-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "32912174-66B8-4144-9EF0-26B04C05E568",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 12786.988,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3556",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3556-01A",
+      "expected_sample_id": "TCGA-AA-3556-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "2DA209DB-A863-41A2-B387-265857A2DCE6",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 14015.375,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3558",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3558-01A",
+      "expected_sample_id": "TCGA-AA-3558-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "AB0CEFCC-B895-4D15-9A5F-844A9E8C4341",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 11852.169,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3660",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3660-01A",
+      "expected_sample_id": "TCGA-AA-3660-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "5B62D771-4E67-4983-928F-B98FB1CAD99B",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 12010.12,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3662",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3662-01A",
+      "expected_sample_id": "TCGA-AA-3662-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "59A86F24-7500-467B-9E3F-9CBF5F872AF7",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 12001.356,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3678",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3678-01A",
+      "expected_sample_id": "TCGA-AA-3678-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "C37DB00C-1AE4-44FB-94C0-6348AEC56948",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 11420.867,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3712",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3712-01A",
+      "expected_sample_id": "TCGA-AA-3712-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "DEA49ACF-C268-4547-AE88-D7A5CFDB5808",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 14782.754,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3950",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3950-01A",
+      "expected_sample_id": "TCGA-AA-3950-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "0154AFCF-E516-4EAF-BDE1-92B7230DDF8A",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 8423.611,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3952",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3952-01A",
+      "expected_sample_id": "TCGA-AA-3952-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "9537881F-28E0-405F-8582-F3807185D4EC",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 9009.616,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3955",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3955-01A",
+      "expected_sample_id": "TCGA-AA-3955-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "20CB4D37-71CC-4CE2-A126-801EF9C251EA",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 9642.575,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3956",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3956-01A",
+      "expected_sample_id": "TCGA-AA-3956-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "9BBB5E1A-4BBB-4882-A294-E0F13D82FA4C",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 7491.179,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3967",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3967-01A",
+      "expected_sample_id": "TCGA-AA-3967-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "B47A1EB7-36F7-4203-BFCC-C8BCA5551358",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 8746.024,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3977",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3977-01A",
+      "expected_sample_id": "TCGA-AA-3977-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "0AF2B6CB-F718-4D12-B444-2FEB4730EA27",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 9128.373,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-AA-3984",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-AA-3984-01A",
+      "expected_sample_id": "TCGA-AA-3984-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "A1027D0E-BF96-45B2-A762-E71F3A5563DD",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 6193.853,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-05-4244",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-05-4244-01A",
+      "expected_sample_id": "TCGA-05-4244-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "3A844132-F813-4D8E-8F7D-DBAE0B23D7FD",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 8410.69,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-05-4250",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-05-4250-01A",
+      "expected_sample_id": "TCGA-05-4250-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "5574F2F8-F247-40E6-A285-7793EDCF5358",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 12804.099,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-05-4384",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-05-4384-01A",
+      "expected_sample_id": "TCGA-05-4384-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "B70E95C5-2E6C-4409-8BBD-80E03E302B4C",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 16370.533,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-05-4390",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-05-4390-01A",
+      "expected_sample_id": "TCGA-05-4390-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "2E3FAAD1-3A5E-4EFB-96EA-8C44839FEC6E",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 12042.075,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-05-4395",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-05-4395-01A",
+      "expected_sample_id": "TCGA-05-4395-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "601B48CA-E99C-4D4B-854E-4AA923B63237",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 23679.005,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-05-4397",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-05-4397-01A",
+      "expected_sample_id": "TCGA-05-4397-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "E3F87D2C-61B5-435A-A095-318D2BF58BB3",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 20659.06,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-05-4403",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-05-4403-01A",
+      "expected_sample_id": "TCGA-05-4403-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "96181BB6-7944-4674-83BA-5268EF8B10A5",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 12147.966,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-05-4410",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-05-4410-01A",
+      "expected_sample_id": "TCGA-05-4410-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "13C40632-79E2-485C-9EF2-DA6D075B054C",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 15499.592,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-05-4420",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-05-4420-01A",
+      "expected_sample_id": "TCGA-05-4420-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "682A1FDC-41DD-441B-831C-FE3CF834638E",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 13235.005,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-05-4424",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-05-4424-01A",
+      "expected_sample_id": "TCGA-05-4424-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "DA7DFF31-ACBB-4D15-B607-E3C0A4FA5901",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 17566.806,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-05-4425",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-05-4425-01A",
+      "expected_sample_id": "TCGA-05-4425-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "ADAFA26D-044F-4B01-804A-5066EE20CEB6",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 26983.757,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-05-4432",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-05-4432-01A",
+      "expected_sample_id": "TCGA-05-4432-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "F99933B1-6F7B-4E5E-87A4-4F902D031C76",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 13903.401,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-38-7271",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 2,
+      "expected_sample_barcode": "TCGA-38-7271-01A",
+      "expected_sample_id": "TCGA-38-7271-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "7EB95F4D-3FB0-4312-89D1-4D5EC9F4F677",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 53391.477,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-44-5645",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 2,
+      "expected_sample_barcode": "TCGA-44-5645-01A",
+      "expected_sample_id": "TCGA-44-5645-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "8904F1EC-527D-4F2E-A112-157D31EC9B3D",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 55421.732,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-44-6775",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 2,
+      "expected_sample_barcode": "TCGA-44-6775-01A",
+      "expected_sample_id": "TCGA-44-6775-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "CD641541-F607-49DE-8F57-FA54B0561721",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 56306.05,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-44-7662",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 2,
+      "expected_sample_barcode": "TCGA-44-7662-01A",
+      "expected_sample_id": "TCGA-44-7662-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "7B34E153-7BC5-4BA6-8445-BAC63CA2DCC6",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 64245.526,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-49-4487",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 1,
+      "expected_sample_barcode": "TCGA-49-4487-01A",
+      "expected_sample_id": "TCGA-49-4487-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "C67031FC-F601-4BD2-B8FD-429A0664CC65",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 14867.838,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-91-6828",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 3,
+      "expected_sample_barcode": "TCGA-91-6828-01A",
+      "expected_sample_id": "TCGA-91-6828-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "8B494F5F-5E6F-43BB-8748-0CB2D36EAB37",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 70717.32,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-91-6836",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 3,
+      "expected_sample_barcode": "TCGA-91-6836-01A",
+      "expected_sample_id": "TCGA-91-6836-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "89441C7C-1E09-4B73-8CC3-27CBA26F3BD3",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 63342.357,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    },
+    {
+      "case_code": "TCGA-91-6847",
+      "source": "GDC public pathology report rasterized at 120 dpi",
+      "report_pages": 2,
+      "expected_sample_barcode": "TCGA-91-6847-01A",
+      "expected_sample_id": "TCGA-91-6847-01A",
+      "reference_visible_sample_barcode": false,
+      "predicted_sample_barcodes": [],
+      "sample_barcode_matches": [],
+      "expected_report_uuid": "4E40D97C-CA3C-41EC-B5C5-EB2F85EE29B3",
+      "reference_visible_report_uuid": false,
+      "predicted_report_uuids": [],
+      "ocr_ms": 59671.387,
+      "predicted_sample_id": [],
+      "predicted_report_uuid": []
+    }
+  ],
+  "limitations": [
+    "This evaluates visual recognition of GDC sample barcodes and report UUIDs on public reports, not Chinese receiving-label OCR.",
+    "The GDC sample barcode is a registry identifier and is not treated as the clinical pathology accession number.",
+    "Report UUID truth is the token linked to the public GDC report filename. It is a document identifier, not a patient identifier.",
+    "This benchmark does not measure report-field semantic extraction, diagnosis extraction, or OCR performance on hospital-issued labels."
+  ]
+}

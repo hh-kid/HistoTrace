@@ -1,0 +1,76 @@
+{
+  "page_type": "one_page_internal_acceptance_case",
+  "data_provenance": "synthetic internal test fixture",
+  "status": "verified",
+  "auto_confirm": true,
+  "complete_path_count": 1,
+  "path_nodes": [
+    {
+      "kind": "slide",
+      "identifier": "SYN-SL-001",
+      "issuing_org": "合成测试乙院",
+      "scope": "SYN-B-2026-009"
+    },
+    {
+      "kind": "block",
+      "identifier": "B1",
+      "issuing_org": "合成测试甲院",
+      "scope": "SYN-A-2026-001"
+    },
+    {
+      "kind": "sample",
+      "identifier": "SYN-SP-001",
+      "issuing_org": "合成测试甲院",
+      "scope": "SYN-A-2026-001"
+    },
+    {
+      "kind": "report",
+      "identifier": "8c073b4a-8323-4b5e-9d66-73f0154c0913",
+      "issuing_org": "合成测试甲院",
+      "scope": "SYN-A-2026-001"
+    }
+  ],
+  "edge_evidence": [
+    {
+      "relation": "slide_from_block",
+      "status": "confirmed",
+      "locators": [
+        {
+          "row": 8,
+          "kind": "table_row",
+          "sheet": "交接清单"
+        },
+        {
+          "kind": "file"
+        }
+      ]
+    },
+    {
+      "relation": "block_from_sample",
+      "status": "confirmed",
+      "locators": [
+        {
+          "kind": "pdf_page",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "relation": "report_based_on_sample",
+      "status": "confirmed",
+      "locators": [
+        {
+          "kind": "pdf_page",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "source_files_sha256": {
+    "交接清单.xlsx": "481d11e71e1a4323b8018e6c95b1bc7ff739536f32d8287fdee8b01911853648",
+    "切片标签.png": "4c251290d31bbb9a27653c556c5a54f5d4550c996a59086a0134615ea2232450",
+    "病理报告.pdf": "f02f68af73518f13e7b46b66a8242af7a69d7083c63717d5b2c77af3aaf8aaba",
+    "送检单.pdf": "e183f2f5a479fbd3d9b08a5e669995f28d162dd7f52e4aa3af16b37145ec3d94"
+  },
+  "disclaimer": "This page demonstrates a system path over internally generated test documents and is not a real patient or hospital transfer case."
+}

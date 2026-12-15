@@ -1,0 +1,33 @@
+:root {
+  --portal-brand: #5b3bac;
+  --portal-brand-hover: #4d2e9b;
+  --portal-ink: #232133;
+  --portal-muted: #605c71;
+  --portal-line: #e9e6ee;
+  --portal-bg: #fcfbfd;
+  --portal-tint: #f0eafb;
+  --portal-tint-light: #f8f4fc;
+  --portal-line-strong: #ded2ef;
+  --portal-radius: 14px;
+  --portal-font: Inter, "Microsoft YaHei", system-ui, sans-serif;
+}
+
+.portal-mark {
+  display: inline-block;
+  position: relative;
+  width: 35px;
+  height: 35px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--portal-brand);
+}
+.portal-mark::before, .portal-mark::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 19px;
+  border: 2px solid #ded1fa;
+  border-radius: 3px;
+}
+.portal-mark::before { top: 6px; left: 8px; }
+.portal-mark::after { top: 10px; left: 14px; border-color: white; background: var(--portal-brand); }

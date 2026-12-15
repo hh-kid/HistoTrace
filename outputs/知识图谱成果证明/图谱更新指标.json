@@ -1,0 +1,1198 @@
+{
+  "data_provenance": "internal controlled fixtures, not real cross-hospital records",
+  "fixture_version": "relay-mapping-eval/1",
+  "fixture_sha256": "e35396398c9785ac009ddcd9f13ed99f1eef464e978dee2f763ca6610204fc20",
+  "mapping_metrics": {
+    "built_in": {
+      "tp": 126,
+      "fp": 0,
+      "fn": 20,
+      "tn": 3,
+      "n": 149,
+      "accuracy": 0.865772,
+      "precision": 1.0,
+      "recall": 0.863014,
+      "f1": 0.926471,
+      "coverage": 0.845638
+    },
+    "suggestions": {
+      "tp": 143,
+      "fp": 0,
+      "fn": 3,
+      "tn": 3,
+      "n": 149,
+      "accuracy": 0.979866,
+      "precision": 1.0,
+      "recall": 0.979452,
+      "f1": 0.989619,
+      "coverage": 0.959732
+    }
+  },
+  "public_template_metrics": {
+    "built_in": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 13,
+      "n": 14,
+      "accuracy": 0.928571,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "coverage": 0.0
+    },
+    "suggestions": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 13,
+      "n": 14,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "coverage": 0.071429
+    }
+  },
+  "handover_row_match": {
+    "scope": "internal_structured_table_fixtures_before_ocr",
+    "tested_cases": 21,
+    "exact_case_match": 0.809524,
+    "tp_cells": 155,
+    "fp_cells": 1,
+    "fn_cells": 15,
+    "precision": 0.99359,
+    "recall": 0.911765,
+    "f1": 0.95092
+  },
+  "mapping_metrics_before_and_after_rule_fix": {
+    "scope": "built_in_mapping_on_the_same_22_internal_controlled_cases",
+    "before": {
+      "tp": 3,
+      "fp": 1,
+      "fn": 8,
+      "tn": 10,
+      "accuracy": 0.5909090909090909
+    },
+    "after": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 8,
+      "tn": 11,
+      "accuracy": 0.636364
+    }
+  },
+  "path_metrics": {
+    "built_in": {
+      "tp": 3,
+      "tn": 11,
+      "fp": 0,
+      "fn": 8,
+      "accuracy": 0.636364,
+      "precision": 1.0,
+      "recall": 0.272727,
+      "specificity": 1.0,
+      "f1": 0.428571
+    },
+    "accept_all": {
+      "tp": 8,
+      "tn": 11,
+      "fp": 0,
+      "fn": 3,
+      "accuracy": 0.863636,
+      "precision": 1.0,
+      "recall": 0.727273,
+      "specificity": 1.0,
+      "f1": 0.842105
+    },
+    "correct_candidates_only": {
+      "tp": 8,
+      "tn": 11,
+      "fp": 0,
+      "fn": 3,
+      "accuracy": 0.863636,
+      "precision": 1.0,
+      "recall": 0.727273,
+      "specificity": 1.0,
+      "f1": 0.842105
+    }
+  },
+  "published_alias_replay": {
+    "scope": "fixed_internal_fixture_inputs_current_rules_recorded_alias_only",
+    "exact_path_set_matches": {
+      "before": 14,
+      "after": 14
+    },
+    "case_count": 22,
+    "cases": [
+      {
+        "id": "S01",
+        "expected": [
+          [
+            [
+              "slide",
+              "临湾医院",
+              "LW-41",
+              "SL-41"
+            ],
+            [
+              "block",
+              "青桥医学中心",
+              "QP-41",
+              "B41"
+            ],
+            [
+              "sample",
+              "青桥医学中心",
+              "QP-41",
+              "S41"
+            ],
+            [
+              "report",
+              "青桥医学中心",
+              "QP-41",
+              "00000000-0000-0000-0000-000000000001"
+            ]
+          ]
+        ],
+        "before": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-41",
+                "SL-41"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-41",
+                "B41"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-41",
+                "S41"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-41",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "cb033f5272cfd5695df1300e350391dd6c3bd6f00412f94ad290341cfc18abed",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-41",
+                "SL-41"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-41",
+                "B41"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-41",
+                "S41"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-41",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "cb033f5272cfd5695df1300e350391dd6c3bd6f00412f94ad290341cfc18abed",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S02",
+        "expected": [
+          [
+            [
+              "slide",
+              "临湾医院",
+              "LW-42",
+              "SL-42"
+            ],
+            [
+              "block",
+              "青桥医学中心",
+              "QP-42",
+              "B42"
+            ],
+            [
+              "sample",
+              "青桥医学中心",
+              "QP-42",
+              "S42"
+            ],
+            [
+              "report",
+              "青桥医学中心",
+              "QP-42",
+              "00000000-0000-0000-0000-000000000001"
+            ]
+          ]
+        ],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "a591d3ca2f2475b5d9e18bbd27152f1289629adebb7ac58167d107a4a0f4b8da",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "a591d3ca2f2475b5d9e18bbd27152f1289629adebb7ac58167d107a4a0f4b8da",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S03",
+        "expected": [
+          [
+            [
+              "slide",
+              "临湾医院",
+              "LW-43",
+              "SL-43"
+            ],
+            [
+              "block",
+              "青桥医学中心",
+              "QP-43",
+              "B43"
+            ],
+            [
+              "sample",
+              "青桥医学中心",
+              "QP-43",
+              "S43"
+            ],
+            [
+              "report",
+              "青桥医学中心",
+              "QP-43",
+              "00000000-0000-0000-0000-000000000001"
+            ]
+          ]
+        ],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "2872e26249a803a64b96716739919d58efd870639a4d0f95836112e5690a7901",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "2872e26249a803a64b96716739919d58efd870639a4d0f95836112e5690a7901",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S04",
+        "expected": [
+          [
+            [
+              "slide",
+              "临湾医院",
+              "LW-44",
+              "SL-44"
+            ],
+            [
+              "block",
+              "青桥医学中心",
+              "QP-44",
+              "B44"
+            ],
+            [
+              "sample",
+              "青桥医学中心",
+              "QP-44",
+              "S44"
+            ],
+            [
+              "report",
+              "青桥医学中心",
+              "QP-44",
+              "00000000-0000-0000-0000-000000000001"
+            ]
+          ]
+        ],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "013fb429528a64faa1dd0cb21fbdd1578790fe7bbc7d2081ae60d0d1d6740397",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "013fb429528a64faa1dd0cb21fbdd1578790fe7bbc7d2081ae60d0d1d6740397",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S05",
+        "expected": [
+          [
+            [
+              "slide",
+              "临湾医院",
+              "LW-45",
+              "SL-45"
+            ],
+            [
+              "block",
+              "青桥医学中心",
+              "QP-45",
+              "B45"
+            ],
+            [
+              "sample",
+              "青桥医学中心",
+              "QP-45",
+              "S45"
+            ],
+            [
+              "report",
+              "青桥医学中心",
+              "QP-45",
+              "00000000-0000-0000-0000-000000000001"
+            ]
+          ]
+        ],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "a82d9be608e5e7e53c6a937d97f39be1f4628450649fbc792cceded04039a815",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "a82d9be608e5e7e53c6a937d97f39be1f4628450649fbc792cceded04039a815",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S06",
+        "expected": [
+          [
+            [
+              "slide",
+              "临湾医院",
+              "LW-46",
+              "SL-46"
+            ],
+            [
+              "block",
+              "青桥医学中心",
+              "QP-46",
+              "B46"
+            ],
+            [
+              "sample",
+              "青桥医学中心",
+              "QP-46",
+              "S46"
+            ],
+            [
+              "report",
+              "青桥医学中心",
+              "QP-46",
+              "00000000-0000-0000-0000-000000000001"
+            ]
+          ]
+        ],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "6cd10217e7ff44dafd645f1c14a3e7f2d41d8bc077fc0b67c007fe9db2caf7eb",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "6cd10217e7ff44dafd645f1c14a3e7f2d41d8bc077fc0b67c007fe9db2caf7eb",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S07",
+        "expected": [
+          [
+            [
+              "slide",
+              "临湾医院",
+              "LW-47",
+              "SL-47"
+            ],
+            [
+              "block",
+              "青桥医学中心",
+              "QP-47",
+              "B47"
+            ],
+            [
+              "sample",
+              "青桥医学中心",
+              "QP-47",
+              "S47"
+            ],
+            [
+              "report",
+              "青桥医学中心",
+              "QP-47",
+              "00000000-0000-0000-0000-000000000001"
+            ]
+          ]
+        ],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "c327ddc120abb7d1d2ab9bede6afa37adb9008bcef5a5592f45c58494758adc9",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "c327ddc120abb7d1d2ab9bede6afa37adb9008bcef5a5592f45c58494758adc9",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S08",
+        "expected": [
+          [
+            [
+              "slide",
+              "临湾医院",
+              "LW-48",
+              "SL-48"
+            ],
+            [
+              "block",
+              "青桥医学中心",
+              "QP-48",
+              "B48"
+            ],
+            [
+              "sample",
+              "青桥医学中心",
+              "QP-48",
+              "S48"
+            ],
+            [
+              "report",
+              "青桥医学中心",
+              "QP-48",
+              "00000000-0000-0000-0000-000000000001"
+            ]
+          ]
+        ],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "734d82728809d9a86f6251aa117c1f37891cc6356fccb232c5d458384964f4f4",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "734d82728809d9a86f6251aa117c1f37891cc6356fccb232c5d458384964f4f4",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S09",
+        "expected": [
+          [
+            [
+              "slide",
+              "临湾医院",
+              "LW-49",
+              "SL-49"
+            ],
+            [
+              "block",
+              "青桥医学中心",
+              "QP-49",
+              "B49"
+            ],
+            [
+              "sample",
+              "青桥医学中心",
+              "QP-49",
+              "S49"
+            ],
+            [
+              "report",
+              "青桥医学中心",
+              "QP-49",
+              "00000000-0000-0000-0000-000000000001"
+            ]
+          ]
+        ],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "4ed9c187dbb63cf3ad65dc4e1e736e8c0c79ba9afb66fbe0a50a5a8b1fdc2b02",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "4ed9c187dbb63cf3ad65dc4e1e736e8c0c79ba9afb66fbe0a50a5a8b1fdc2b02",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S10",
+        "expected": [],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed",
+            "label_number_unconfirmed"
+          ],
+          "extraction_sha256": "4ce3fcf7002c806258dac9a4cc3f85867fc45fddde047e3fbce47911b6aedb7d",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed",
+            "label_number_unconfirmed"
+          ],
+          "extraction_sha256": "4ce3fcf7002c806258dac9a4cc3f85867fc45fddde047e3fbce47911b6aedb7d",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S11",
+        "expected": [],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "161b54532755587fdde24900f10f0eb8969174820c298d9be986272463403ce2",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "161b54532755587fdde24900f10f0eb8969174820c298d9be986272463403ce2",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S12",
+        "expected": [
+          [
+            [
+              "slide",
+              "临湾医院",
+              "LW-52",
+              "SL-52"
+            ],
+            [
+              "block",
+              "青桥医学中心",
+              "QP-52",
+              "B52"
+            ],
+            [
+              "sample",
+              "青桥医学中心",
+              "QP-52",
+              "S52"
+            ],
+            [
+              "report",
+              "青桥医学中心",
+              "QP-52",
+              "00000000-0000-0000-0000-000000000001"
+            ]
+          ]
+        ],
+        "before": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-52",
+                "SL-52"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-52",
+                "B52"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-52",
+                "S52"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-52",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "6d3cc87b0e6bc1d5b722ac461be2fac0fdc372949e038e9f8b715c7f55da1bdc",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-52",
+                "SL-52"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-52",
+                "B52"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-52",
+                "S52"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-52",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "6d3cc87b0e6bc1d5b722ac461be2fac0fdc372949e038e9f8b715c7f55da1bdc",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S13",
+        "expected": [],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_receiving_accession_unmatched"
+          ],
+          "extraction_sha256": "9e1f062b7cbfc900464f08358f2e03e9fe9d6f38a3ac62c50277ab04cb51fb17",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_receiving_accession_unmatched"
+          ],
+          "extraction_sha256": "9e1f062b7cbfc900464f08358f2e03e9fe9d6f38a3ac62c50277ab04cb51fb17",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S14",
+        "expected": [],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "8ff1d89c06c64ba86d1b14d955e4793e0489eb0bae42a3f8f02c82b7d1057c90",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "8ff1d89c06c64ba86d1b14d955e4793e0489eb0bae42a3f8f02c82b7d1057c90",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S15",
+        "expected": [],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "source_not_selected"
+          ],
+          "extraction_sha256": "693192c8ced94229aac425d5765c3d9184a79a7ca53799f97cc383505a6d1ac2",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "source_not_selected"
+          ],
+          "extraction_sha256": "693192c8ced94229aac425d5765c3d9184a79a7ca53799f97cc383505a6d1ac2",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S16",
+        "expected": [],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "b57b0a0872d190bdda58a00a32768fc31691f2f18787791ebcf998afa89511c8",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "b57b0a0872d190bdda58a00a32768fc31691f2f18787791ebcf998afa89511c8",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S17",
+        "expected": [],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "f4e335140290d0938e33f5a419b7dda92b72351d3f5a8fbd3a86191b52ae1609",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "f4e335140290d0938e33f5a419b7dda92b72351d3f5a8fbd3a86191b52ae1609",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S18",
+        "expected": [],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "resolve_conflict",
+          "finding_reasons": [
+            "cross_handover_alias_conflict"
+          ],
+          "extraction_sha256": "d6f45d77ad4e9cad9a706df0a770d5ffd1c4e1edb4bc7f2356a87ed94dfa5eae",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "resolve_conflict",
+          "finding_reasons": [
+            "cross_handover_alias_conflict"
+          ],
+          "extraction_sha256": "d6f45d77ad4e9cad9a706df0a770d5ffd1c4e1edb4bc7f2356a87ed94dfa5eae",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S19",
+        "expected": [],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "42c16b10089cb79872e0228d44339b5ae64ef888e9341d862b015e8d5461fa27",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_row_unconfirmed"
+          ],
+          "extraction_sha256": "42c16b10089cb79872e0228d44339b5ae64ef888e9341d862b015e8d5461fa27",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S20",
+        "expected": [],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_receiving_slide_unmatched"
+          ],
+          "extraction_sha256": "1516077a9fa21fee586b312ed411fefabdf31155ae575e09f046e5c96ecfd226",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "cross_handover_receiving_slide_unmatched"
+          ],
+          "extraction_sha256": "1516077a9fa21fee586b312ed411fefabdf31155ae575e09f046e5c96ecfd226",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S21",
+        "expected": [
+          [
+            [
+              "slide",
+              "临湾医院",
+              "LW-61",
+              "SL-61"
+            ],
+            [
+              "block",
+              "青桥医学中心",
+              "QP-61",
+              "B61"
+            ],
+            [
+              "sample",
+              "青桥医学中心",
+              "QP-61",
+              "S61"
+            ],
+            [
+              "report",
+              "青桥医学中心",
+              "QP-61",
+              "00000000-0000-0000-0000-000000000001"
+            ]
+          ]
+        ],
+        "before": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-61",
+                "SL-61"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-61",
+                "B61"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-61",
+                "S61"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-61",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "d94b3b0053a5644ab3a9fbca9e3bf458f1875faf07a15728e492819409bd4842",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [
+            [
+              [
+                "slide",
+                "临湾医院",
+                "LW-61",
+                "SL-61"
+              ],
+              [
+                "block",
+                "青桥医学中心",
+                "QP-61",
+                "B61"
+              ],
+              [
+                "sample",
+                "青桥医学中心",
+                "QP-61",
+                "S61"
+              ],
+              [
+                "report",
+                "青桥医学中心",
+                "QP-61",
+                "00000000-0000-0000-0000-000000000001"
+              ]
+            ]
+          ],
+          "action": "review_originals",
+          "finding_reasons": [],
+          "extraction_sha256": "d94b3b0053a5644ab3a9fbca9e3bf458f1875faf07a15728e492819409bd4842",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      },
+      {
+        "id": "S22",
+        "expected": [],
+        "before": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "explicit_sample_block_pair_missing"
+          ],
+          "extraction_sha256": "f1b4f755e9d9206c824ff7071b7e0af9923ddf798c43300de5e810c179132713",
+          "mapping_sha256": "69c7781dcc2de010bd006e6014d041a8a1b67c9cc27056a944210a44951718ac"
+        },
+        "after": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "predicted_paths": [],
+          "action": "verify_missing_evidence",
+          "finding_reasons": [
+            "explicit_sample_block_pair_missing"
+          ],
+          "extraction_sha256": "f1b4f755e9d9206c824ff7071b7e0af9923ddf798c43300de5e810c179132713",
+          "mapping_sha256": "d1aa077695e05d2d6da9ae98143370451d3931f6df75480f9fa62fbaba8001a5"
+        }
+      }
+    ]
+  },
+  "graph_update_single_case_replay": {
+    "before_paths": 0,
+    "after_paths": 1,
+    "before_action": "verify_missing_evidence",
+    "after_action": "review_originals"
+  },
+  "interpretation": "Rule-fix comparison measures the previous-to-current graph logic on the same fixtures. The separate one-case ontology release replay measures a mapping version change on fixed inputs. Candidate acceptance metrics are a third comparison. None is a real cross-hospital clinical benchmark."
+}
